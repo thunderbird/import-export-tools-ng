@@ -1,20 +1,20 @@
 {
   "manifest_version": 2,
   "name": "__MSG_extensionName__",
-  "version": "15.0.3",
+  "version": "15.0.4",
   "description": "__MSG_extensionDescription__",
   "author": "Christopher Leidigh",
   "applications": {
     "gecko": {
       "id": "ImportExportToolsNG@cleidigh.kokkini.net",
-      "strict_min_version": "140.0",
-      "strict_max_version": "156.*"
+      "strict_min_version": "153.0",
+      "strict_max_version": "162.*"
     }
   },
   "browser_action": {
+		"type":"menu",
     "default_icon": "chrome/content/mboximport/icons/import-export-tools-ng-icon-64px.png",
-    "default_title": "ImportExport",
-    "default_popup": "chrome/content/dummy.html"
+    "default_title": "ImportExport"
   },
   "experiment_apis": {
     "WindowListener": {
@@ -102,14 +102,15 @@
   "content_security_policy": "script-src 'self'; object-src 'self';",
   "permissions": [
     "menus",
-    "activeTab",
     "messagesRead",
     "tabs",
     "accountsFolders",
     "accountsRead",
     "messagesImport",
     "notifications",
-    "messagesMove"
+    "messagesMove",
+    "storage",
+    "alarms"
   ],
   "background": {
     "scripts": [

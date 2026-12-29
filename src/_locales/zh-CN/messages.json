@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "退出时备份"
   },
+  "backupOverdue.label": {
+    "message": "备份已过期。\n\n您想立即执行备份，还是等到预定时间再执行？\n\n下次备份： "
+  },
   "backupSettings": {
     "message": "备份设置"
   },
+  "backupStartingIn.label": {
+    "message": "备份将在15秒后开始……"
+  },
   "backupTab": {
     "message": "备份已纳入日程"
+  },
+  "backupTime.label": {
+    "message": "备用时间"
   },
   "backupType": {
     "message": "备份内容"
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "无法导入此信件夹（IMAP或新闻组或虚拟类型）",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "布尔值"
   },
   "browse": {
     "message": "浏览器"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "帮助"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "选项编辑器"
+  },
   "ctxMenu_Options.title": {
     "message": "选项"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG - 备份"
+  },
+  "Edit.tooltip": {
+    "message": "编辑"
+  },
+  "editInfo": {
+    "message": "点击✎编辑数值。按✓保存或按ESC取消。布尔值可以切换。"
   },
   "emailFiles": {
     "message": "邮件文件",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "选择要导入的邮件",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "筛选键"
   },
   "Folder.label": {
     "message": "文件夹"
@@ -500,6 +524,9 @@
     "message": "如果使用这个格式，将无法导入已导出的消息。\n是否继续？",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "标题日期格式"
+  },
   "importDone": {
     "message": "导入完成",
     "src": "mboximport"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "索引"
+  },
+  "Key.header": {
+    "message": "钥匙"
   },
   "labelmenuMI": {
     "message": "导入/导出"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "仅上次备份后有改动的文件"
   },
+  "NoAuthor.msg": {
+    "message": "无作者"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "无作者邮箱"
+  },
   "noBackup": {
     "message": "无法进行备份：检查目标文件夹的路径和权限",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "无需解密"
   },
   "noEML": {
     "message": "该目录下没有 eml 文件",
@@ -842,9 +881,18 @@
     "message": "这个文件夹里没有有效的配置文件",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "无收件人"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "没有收件人邮件"
+  },
   "noRemoteExport": {
     "message": "无法导出这个远程文件夹。他不处于在线状态。",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "无主题"
   },
   "nosubjectmsg": {
     "message": "无主题",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "对于选定的消息导出，请使用通知而不是状态窗口。"
   },
+  "notNumber.error": {
+    "message": "值不是数字"
+  },
   "noWarning": {
     "message": "不要再次显示这个警告",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "无法导出：该目录禁止写入",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "数字"
+  },
   "numEML": {
     "message": "已导入 Eml 文件：",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "要保留的备份数量："
+  },
+  "object.type": {
+    "message": "目的"
   },
   "offlineWarning": {
     "message": "该文件夹离线。\n只有本地存储的信息会被导出。是否继续？",
@@ -930,11 +987,17 @@
   "save": {
     "message": "保存"
   },
+  "Save.tooltip": {
+    "message": "节省"
+  },
   "saveAttsInMsgDir.label": {
     "message": "将附件保存在与邮件相同的目录中。"
   },
   "savedirs": {
     "message": "导出目录"
+  },
+  "SaveFailed.error": {
+    "message": "保存失败： "
   },
   "sdAll": {
     "message": "全部"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "开始导入"
   },
+  "string.type": {
+    "message": "细绳"
+  },
   "strip_eml_CR.label": {
     "message": "从 eml 消息导出的行结尾中去除 CR"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG - 配置文件导入"
   },
+  "Toggle.tooltip": {
+    "message": "切换"
+  },
+  "ToggleFailed.error": {
+    "message": "切换失败： "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "备份"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "导出消息总数"
   },
+  "Type.header": {
+    "message": "类型"
+  },
   "useExtFilenameFormat": {
     "message": "使用扩展格式"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "过滤 UTF-16 字符（符号和表情符号）"
+  },
+  "Value.header": {
+    "message": "价值"
   },
   "viewDbgConsole.msg": {
     "message": "  错误。查看调试控制台 (Control-Shift-J)"

@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "Backup beim Beenden"
   },
+  "backupOverdue.label": {
+    "message": "Eine Datensicherung ist überfällig.\n\nMöchten Sie jetzt eine Datensicherung durchführen oder\nbis zum geplanten Zeitpunkt warten?\n\nNächste Datensicherung: "
+  },
   "backupSettings": {
     "message": "Backup-Einstellungen"
   },
+  "backupStartingIn.label": {
+    "message": "Die Datensicherung startet in 15 Sekunden…"
+  },
   "backupTab": {
     "message": "Backup-Planung"
+  },
+  "backupTime.label": {
+    "message": "Sicherungszeit"
   },
   "backupType": {
     "message": "Backup-Inhalt"
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Importieren in diesen Ordner ist nicht möglich:\n\nVermutlich handelt es sich um ein IMAP-Konto, eine Newsgruppe oder einen virtuellen Ordner.",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "boolescher Wert"
   },
   "browse": {
     "message": "Durchsuchen…"
@@ -108,7 +120,7 @@
     "message": "Optionen"
   },
   "Cancel.button": {
-    "message": "Stornieren"
+    "message": "Abbrechen"
   },
   "cancel.msg": {
     "message": "Abbrechen"
@@ -163,6 +175,9 @@
   },
   "ctxMenu_Help.title": {
     "message": "Hilfe"
+  },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Optionseditor"
   },
   "ctxMenu_Options.title": {
     "message": "Optionen"
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG - Backup"
+  },
+  "Edit.tooltip": {
+    "message": "bearbeiten"
+  },
+  "editInfo": {
+    "message": "Klick ✎ um Werte zu editieren. Drücke ✓ um zu sichern oder ESC um abzubrechen. Booleans können getoggelt werden (Wahrheitswerte true/false können umgeschaltet werden."
   },
   "emailFiles": {
     "message": "E-Mail-Dateien (*.eml, *.nws)",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "Zu importierende Nachrichten auswählen",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Einstellungen filtern"
   },
   "Folder.label": {
     "message": "Ordner"
@@ -500,6 +524,9 @@
     "message": "Wenn Sie dieses Format verwenden, ist es nicht möglich, die exportierten Nachrichten zu importieren.\nMöchten Sie fortfahren?",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "Datumsformat in der Kopfzeile"
+  },
   "importDone": {
     "message": "Import abgeschlossen",
     "src": "mboximport"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "Index"
+  },
+  "Key.header": {
+    "message": "Präferenz"
   },
   "labelmenuMI": {
     "message": "Importieren/Exportieren"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "Nur Dateien, die seit dem letzten Backup geändert wurden"
   },
+  "NoAuthor.msg": {
+    "message": "Kein Absender"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Keine E-Mail des Absenders"
+  },
   "noBackup": {
     "message": "Backup nicht durchführbar: Überprüfen Sie Pfad und Berechtigungen des Zielordners.",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Keine Entschlüsselung"
   },
   "noEML": {
     "message": "Keine EML-Datei in diesem Ordner vorhanden",
@@ -842,9 +881,18 @@
     "message": "Dieser Ordner enthält kein gültiges Profil.",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Kein Empfänger"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Kein Email Empfänger"
+  },
   "noRemoteExport": {
     "message": "Dieser nicht lokale Ordner kann nicht exportiert werden, da er momentan nicht online ist.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Kein Betreff"
   },
   "nosubjectmsg": {
     "message": "kein_betreff",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Benachrichtigungen anstelle des Statusfensters für ausgewählte Nachrichten exportieren"
   },
+  "notNumber.error": {
+    "message": "Wert ist keine Nummer"
+  },
   "noWarning": {
     "message": "Diese Warnung nicht mehr anzeigen",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "Exportieren nicht möglich\\:\n\nKeine Schreibrechte im Zielverzeichnis",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "Nummer"
+  },
   "numEML": {
     "message": "Importierte EML-Dateien:",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "Anzahl der aufzubewahrenden Sicherungen:"
+  },
+  "object.type": {
+    "message": "Objekt"
   },
   "offlineWarning": {
     "message": "Dieser Ordner ist offline.\nEs werden nur die lokal gespeicherten Nachrichten exportiert. Möchten Sie fortfahren?",
@@ -930,11 +987,17 @@
   "save": {
     "message": "Speichern"
   },
+  "Save.tooltip": {
+    "message": "sichern"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Anhänge sollten im selben Verzeichnis wie die Nachrichten gespeichert werden."
   },
   "savedirs": {
     "message": "Verzeichnisse exportieren"
+  },
+  "SaveFailed.error": {
+    "message": "sichern fehlgeschlagn: "
   },
   "sdAll": {
     "message": "Alle"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Import starten"
   },
+  "string.type": {
+    "message": "Zeichenkette"
+  },
   "strip_eml_CR.label": {
     "message": "CR am Zeilenende für EML-Nachrichtenexporte entfernen"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG - Profilimport"
   },
+  "Toggle.tooltip": {
+    "message": "umschalten"
+  },
+  "ToggleFailed.error": {
+    "message": "Umschalten fehlgeschlagen: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Backup"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "Gesamtzahl der exportierten Nachrichten"
   },
+  "Type.header": {
+    "message": "Typ"
+  },
   "useExtFilenameFormat": {
     "message": "Erweitertes Format verwenden"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "UTF-16-Zeichen filtern (Symbole und Emojis)"
+  },
+  "Value.header": {
+    "message": "Wert"
   },
   "viewDbgConsole.msg": {
     "message": "  Fehler. Debug-Konsole anzeigen (Strg-Umschalt-J)"

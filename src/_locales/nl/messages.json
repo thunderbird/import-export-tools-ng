@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "Back-up bij afsluiten"
   },
+  "backupOverdue.label": {
+    "message": "Een back-up is te laat.\n\nWilt u nu een back-up maken of\nwachten tot het geplande tijdstip?\n\nVolgende back-up: "
+  },
   "backupSettings": {
     "message": "Back-upinstellingen"
   },
+  "backupStartingIn.label": {
+    "message": "De back-up start over 15 seconden…"
+  },
   "backupTab": {
     "message": "Back-upschema"
+  },
+  "backupTime.label": {
+    "message": "Back-uptijd"
   },
   "backupType": {
     "message": "Back-upinhoud"
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Importeren in deze map is niet mogelijk (virtueel, IMAP- of nieuwsgroeptype)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "booleaans"
   },
   "browse": {
     "message": "Bladeren…"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Hulp"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Opties-editor"
+  },
   "ctxMenu_Options.title": {
     "message": "Opties"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG - Back-up"
+  },
+  "Edit.tooltip": {
+    "message": "Bewerking"
+  },
+  "editInfo": {
+    "message": "Klik op ✎ om waarden te bewerken. Druk op ✓ om op te slaan of op ESC om te annuleren. Booleaanse waarden kunnen worden omgeschakeld."
   },
   "emailFiles": {
     "message": "E-mailbestanden",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "Selecteer de te importeren berichten",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Filtersleutels"
   },
   "Folder.label": {
     "message": "Map"
@@ -500,6 +524,9 @@
     "message": "Als u deze indeling gebruikt, zult u de geëxporteerde berichten niet kunnen importeren.\nWilt u doorgaan?\n",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "Datumindeling in de koptekst"
+  },
   "importDone": {
     "message": "Importeren klaar",
     "src": "mboximport"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "Index"
+  },
+  "Key.header": {
+    "message": "Sleutel"
   },
   "labelmenuMI": {
     "message": "ImportExportTools NG"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "Alleen bestanden die na de laatste back-up zijn gewijzigd"
   },
+  "NoAuthor.msg": {
+    "message": "Geen auteur"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Geen e-mailadres van de auteur"
+  },
   "noBackup": {
     "message": "Kan back-up niet uitvoeren: controleer pad en machtigingen van doelmap",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Geen decryptie"
   },
   "noEML": {
     "message": "Geen eml-bestand gevonden in deze map",
@@ -842,9 +881,18 @@
     "message": "Deze map bevat geen geldig profiel",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Geen ontvanger"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Geen e-mailadres van de ontvanger"
+  },
   "noRemoteExport": {
     "message": "Kan deze externe map niet exporteren, omdat deze niet online is.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Geen onderwerp"
   },
   "nosubjectmsg": {
     "message": "geen_onderwerp",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Gebruik meldingen in plaats van het statusvenster voor het exporteren van geselecteerde berichten."
   },
+  "notNumber.error": {
+    "message": "Waarde is geen getal."
+  },
   "noWarning": {
     "message": "Deze waarschuwing niet meer tonen",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "Kan niet exporteren: u hebt geen schrijfrechten in de map",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "nummer"
+  },
   "numEML": {
     "message": "Geïmporteerde eml-bestanden:",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "Aantal te bewaren back-ups:"
+  },
+  "object.type": {
+    "message": "voorwerp"
   },
   "offlineWarning": {
     "message": "Deze map is offline.\nAlleen de lokaal opgeslagen berichten worden geëxporteerd. Wilt u doorgaan?",
@@ -930,11 +987,17 @@
   "save": {
     "message": "Opslaan"
   },
+  "Save.tooltip": {
+    "message": "Redden"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Bewaar bijlagen in dezelfde map als berichten."
   },
   "savedirs": {
     "message": "Mappen exporteren"
+  },
+  "SaveFailed.error": {
+    "message": "Opslaan mislukt: "
   },
   "sdAll": {
     "message": "Alle"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Importeren starten"
   },
+  "string.type": {
+    "message": "snaar"
+  },
   "strip_eml_CR.label": {
     "message": "Verwijder CR van regeleinden voor export van eml-berichten"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG - Profiel importeren"
   },
+  "Toggle.tooltip": {
+    "message": "Schakelaar"
+  },
+  "ToggleFailed.error": {
+    "message": "Schakelaar niet ingeschakeld: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Back-up"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "Totaal aantal geëxporteerde berichten"
   },
+  "Type.header": {
+    "message": "Type"
+  },
   "useExtFilenameFormat": {
     "message": "Gebruik uitgebreid formaat"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "Filter UTF-16-tekens (symbolen en emoji&#39;s)"
+  },
+  "Value.header": {
+    "message": "Waarde"
   },
   "viewDbgConsole.msg": {
     "message": "  Fouten. Bekijk de Debug Console (Control-Shift-J)"

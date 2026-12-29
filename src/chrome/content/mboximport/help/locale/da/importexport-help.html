@@ -25,22 +25,30 @@
 <b>Udfasningsmeddelelse:</b><br><br>
 Jeg udfaser de ældre eksportmeddelelsesfunktioner fra og med v15.0.3. Brug og rapporter eventuelle problemer med de nye (v15) funktioner, så udfasningen ikke påvirker dig.<br><br>
 
-- Rettelse: Migrering af indstillinger fra standard (ikke rullemenu eller udvidet) filnavnformat producerer undefined.xyz-filer<br>
-- Rettelse: EML-eksport koder ikke til UTF-8, hvilket producerer forvrængede ikke-ASCII-tegn<br>
-- Rettelse: Tilføjet tabel med vedhæftede filer til eksport af HTML og almindelig tekst-beskeder<br>
-- Gendan header-datoformat til 30/11/2026 11:20:30
-Gøres konfigurerbar senere<br>
-- Tilføj svar-til-felt til headere, hvis de findes<br>
-- Ændrer logikken for afsender og modtager i filnavne:<br>
-&nbsp;&nbsp;Brug e-mailadresse, hvis navnet ikke findes<br>
-- Tilføjet <span class="notranslate">${smart_email}</span> filnavnstoken<br>
-- Rettet fr-lokalitet for Til- og Fra-headere<br>
-- Rettet Titel til HTML-eksport<br>
-- Opdatering af lokalitet i fr @DenB10<br>
-- Opdatering af lokalitet i sv-SE @NickWick13<br>
-- Opdatering af etiket i en-US @wesinator<br>
-- Rettelse af forkert bidragyder fra @Reyard til @Rayerd<br>
-
+<br>Bemærk: Denne version kræver en genstart af Thunderbird.<br><br>
+- Nyt: Automatiske, planlagte sikkerhedskopieringer:<br>
+&nbsp;&nbsp;&nbsp;Kør sikkerhedskopiering uden brugerinteraktion<br>
+&nbsp;&nbsp;&nbsp;Påmindelse ved opstart, hvis tidspunktet for en sikkerhedskopiering er overskredet<br>
+&nbsp;&nbsp;&nbsp;Brug 'backup' i logningsindstillinger for sporing<br>
+&nbsp;&nbsp;&nbsp;Bemærk: Sikkerhedskopiering ved afslutning er fjernet. Ikke muligt i ny Thunderbird-arkitektur<br>
+<br>
+- Løst: Eksport fra meddelelsesrude, meddelelser i faneblad eller vindue<br>
+- Løst: Visning af [Intet emne]-links i indeks<br>
+- Løst: Håndtering af afsendere uden domæne fx &lt;MailDaemon&gt;<br>
+- Forbedret: Kolonnen Emne i indekset bruger nu det fulde emnenavn<br>
+- Tilføjet en indstillingseditor ("Storage Viewer" af @jobisoft) med mørkt tema og oversættelse.<br>
+- Nyt: Tilføjet indstilling for datoformat i meddelelses-header<br>
+- Migrer ældre præferencer til lokal lagring<br>
+- Rettet: Fjern expStatusWin-opdatering, der forårsager fejl på Linux-tileing-compositors<br>
+- Rettet: Gem vedhæftede filer, når meddelelsen har en brødtekstlængde på nul<br>
+- Rettet: Indeks brugte forkert stiseparator på Darwin macOS<br>
+- Rettet: Datoformat for indeks manglede time<br>
+- Opdateret: ScriptLoad med ressource-URL<br>
+<br>
+- da opdatering af oversættelse @Joergen<br>
+- fr opdatering af oversættelse @DenB10<br>
+- it fuld oversættelse @topoldo<br>
+- ja opdatering af oversættelse @kiki-ja<br>
   </p> 
   
   <p>

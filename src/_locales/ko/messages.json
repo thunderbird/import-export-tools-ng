@@ -59,17 +59,26 @@
   "backupOnExit": {
     "message": "종료시 백업"
   },
+  "backupOverdue.label": {
+    "message": "백업 시간이 지났습니다.\n\n지금 백업을 수행하시겠습니까, 아니면\n예정된 시간까지 기다리시겠습니까?\n\n다음 백업: "
+  },
   "backupSettings": {
     "message": "백업 설정"
   },
+  "backupStartingIn.label": {
+    "message": "백업이 15초 후에 시작됩니다…"
+  },
   "backupTab": {
     "message": "백업 예약"
+  },
+  "backupTime.label": {
+    "message": "백업 시간"
   },
   "backupType": {
     "message": "백업 내용"
   },
   "backupWarning": {
-    "message": "이 작업을 하는 동안, 프로그램이\\\n몇 분간 반응하지 않을수 있습니다.\\\n시작하길 원하십니까?",
+    "message": "이 작업을 하는 동안, 프로그램이\n몇 분간 반응하지 않을수 있습니다.\n시작하길 원하십니까?",
     "src": "mboximport"
   },
   "badfolder": {
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "이 폴더 안으로 불러오기가 불가능합니다(imap 또는 뉴스그룹 또는 가상 형식)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "부울"
   },
   "browse": {
     "message": "Browser"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "돕다"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "옵션 편집기"
+  },
   "ctxMenu_Options.title": {
     "message": "옵션"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG - Backup"
+  },
+  "Edit.tooltip": {
+    "message": "편집하다"
+  },
+  "editInfo": {
+    "message": "✎를 클릭하여 값을 편집하세요. ✓를 눌러 저장하고 ESC를 눌러 취소하세요. 부울 값은 토글할 수 있습니다."
   },
   "emailFiles": {
     "message": "Email 파일",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "들여올 메세지를 선택하세요",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "필터 키"
   },
   "Folder.label": {
     "message": "접는 사람"
@@ -493,12 +517,15 @@
     "src": "mboximport"
   },
   "formatWarning": {
-    "message": "HTML 또는 단순 글로 내보내는 경우 첨부파일은 저장하지 않습니다.\\\n만약 첨부파일을 저장하기 원한다면, EML 형식을 사용하세요.\\\n계속하길 원하십니까?",
+    "message": "HTML 또는 단순 글로 내보내는 경우 첨부파일은 저장하지 않습니다.\n만약 첨부파일을 저장하기 원한다면, EML 형식을 사용하세요.\n계속하길 원하십니까?",
     "src": "mboximport"
   },
   "formatWarningImport": {
     "message": "If you use this format, it will not be possible to import the exported messages.\nDo you want to continue?\n",
     "src": "mboximport"
+  },
+  "HeaderDateFormat.label": {
+    "message": "헤더 날짜 형식"
   },
   "importDone": {
     "message": "가져오기 완료",
@@ -561,7 +588,7 @@
     "src": "mboximport"
   },
   "isNewsgroup": {
-    "message": "기능 사용불가: IMAP 또는 NEWS 계정은\\\n오프라인 이용이 설정되어 있는 폴더만 쓰기가 가능합니다",
+    "message": "기능 사용불가: IMAP 또는 NEWS 계정은\n오프라인 이용이 설정되어 있는 폴더만 쓰기가 가능합니다",
     "src": "mboximport"
   },
   "isNotMaildir": {
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "색인"
+  },
+  "Key.header": {
+    "message": "열쇠"
   },
   "labelmenuMI": {
     "message": "불러오기/내보내기"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "마지막 백업 이후 수정된 파일만"
   },
+  "NoAuthor.msg": {
+    "message": "저자 없음"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "작성자 이메일 없음"
+  },
   "noBackup": {
     "message": "백업을 실행할 수 없음:경로와 대상 폴더의 권한을 확인하세요",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "복호화 불가"
   },
   "noEML": {
     "message": "이 디렉토리에서 eml 파일을 찾을 수 없습니다.",
@@ -804,7 +843,7 @@
     "src": "mboximport"
   },
   "noFolderExport": {
-    "message": "내보낼 수 없습니다.\\\n선택된 폴더들이 서로 다른 형식이거나 그것들 중 하나가 가상 폴더입니다.",
+    "message": "내보낼 수 없습니다.\n선택된 폴더들이 서로 다른 형식이거나 그것들 중 하나가 가상 폴더입니다.",
     "src": "mboximport"
   },
   "noFolderSelected": {
@@ -816,7 +855,7 @@
     "src": "mboximport"
   },
   "nomboxfile": {
-    "message": "mbox 파일이 아니거나\\\n 파손된 mbox 파일로 보입니다",
+    "message": "mbox 파일이 아니거나\n 파손된 mbox 파일로 보입니다",
     "src": "mboximport"
   },
   "noMboxStorage": {
@@ -842,9 +881,18 @@
     "message": "This folder doesn't contain a valid profile",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "수신자 없음"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "수신자 이메일 없음"
+  },
   "noRemoteExport": {
     "message": "온라인 상태가 아니기 때문에,이 원격 폴더를 내보낼 수 없습니다.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "주제 없음"
   },
   "nosubjectmsg": {
     "message": "제목 없음",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "선택한 메시지 내보내기에 대해 상태 창 대신 알림을 사용하세요"
   },
+  "notNumber.error": {
+    "message": "값은 숫자가 아닙니다."
+  },
   "noWarning": {
     "message": "이 경고를 다시 표시하지 않음",
     "src": "mboximport"
@@ -864,6 +915,9 @@
     "message": "내보내기 불가: 디렉토리 안의 쓰기 권한이 없습니다",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "숫자"
+  },
   "numEML": {
     "message": "Eml 파일 불러오기:",
     "src": "mboximport"
@@ -871,8 +925,11 @@
   "numRetainBackups.msg": {
     "message": "보관할 백업 수:"
   },
+  "object.type": {
+    "message": "물체"
+  },
   "offlineWarning": {
-    "message": "이 폴더는 오프라인입니다.\\\n이 메세지는 지역적으로만 저장되어 내보내집니다. 계속하길 원하십니까?",
+    "message": "이 폴더는 오프라인입니다.\n이 메세지는 지역적으로만 저장되어 내보내집니다. 계속하길 원하십니까?",
     "src": "mboximport"
   },
   "OK.button": {
@@ -921,7 +978,7 @@
     "message": "${수신자}"
   },
   "remoteWarning": {
-    "message": "귀하는 IMAP 또는 NEWS 폴더의 지역복사본을 내보내고 있습니다.\\\n지역 폴더는 원격 폴더 내 현재 모든 메세지를 있지 않습니다\\\n계속 하길 원하십니까?",
+    "message": "귀하는 IMAP 또는 NEWS 폴더의 지역복사본을 내보내고 있습니다.\n지역 폴더는 원격 폴더 내 현재 모든 메세지를 있지 않습니다\n계속 하길 원하십니까?",
     "src": "mboximport"
   },
   "runProfileManager": {
@@ -930,11 +987,17 @@
   "save": {
     "message": "저장"
   },
+  "Save.tooltip": {
+    "message": "구하다"
+  },
   "saveAttsInMsgDir.label": {
     "message": "첨부 파일은 메시지와 같은 디렉토리에 저장하세요."
   },
   "savedirs": {
     "message": "내보낼 디렉토리"
+  },
+  "SaveFailed.error": {
+    "message": "저장 실패: "
   },
   "sdAll": {
     "message": "모두"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Start import"
   },
+  "string.type": {
+    "message": "끈"
+  },
   "strip_eml_CR.label": {
     "message": "EML 메시지 내보내기를 위해 줄 끝에서 CR 제거"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG - Profile import"
   },
+  "Toggle.tooltip": {
+    "message": "비녀장"
+  },
+  "ToggleFailed.error": {
+    "message": "토글 실패: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "지원"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "내보낸 총 메시지 수"
   },
+  "Type.header": {
+    "message": "유형"
+  },
   "useExtFilenameFormat": {
     "message": "확장 형식 사용"
   },
@@ -1075,6 +1150,9 @@
   "utf16Filter": {
     "message": "UTF-16 문자 필터링(기호 및 이모티콘)"
   },
+  "Value.header": {
+    "message": "값"
+  },
   "viewDbgConsole.msg": {
     "message": "  오류. 디버그 콘솔 보기(Control-Shift-J)"
   },
@@ -1083,7 +1161,7 @@
     "src": "mboximport"
   },
   "virtualfolder": {
-    "message": "이것은 가상 폴더이므로, 메세지가 내보내기 위해서는\\\n일반 폴더에 복사해 내보낼 필요가 있습니다",
+    "message": "이것은 가상 폴더이므로, 메세지가 내보내기 위해서는\n일반 폴더에 복사해 내보낼 필요가 있습니다",
     "src": "mboximport"
   },
   "Warning.msg": {

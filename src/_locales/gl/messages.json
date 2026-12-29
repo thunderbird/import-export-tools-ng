@@ -59,17 +59,26 @@
   "backupOnExit": {
     "message": "Copia de seguridade á saída"
   },
+  "backupOverdue.label": {
+    "message": "Hai unha copia de seguridade pendente.\n\nQueres facer unha copia de seguridade agora ou\nagardar ata a hora programada?\n\nPróxima copia de seguridade: "
+  },
   "backupSettings": {
     "message": "Configuración da copia de seguranza"
   },
+  "backupStartingIn.label": {
+    "message": "A copia de seguridade comezará en 15 segundos…"
+  },
   "backupTab": {
     "message": "Programación da copia de seguranza"
+  },
+  "backupTime.label": {
+    "message": "Tempo de copia de seguridade"
   },
   "backupType": {
     "message": "Contido da copia de seguranza"
   },
   "backupWarning": {
-    "message": "Durante esta operación, o programa pode \\\nnon responder durante algúns minutos.\\\nQuere continuar?\\\n",
+    "message": "Durante esta operación, o programa pode \nnon responder durante algúns minutos.\nQuere continuar?\n",
     "src": "mboximport"
   },
   "badfolder": {
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Non foi posíbel importar neste cartafol (tipo IMAP ou grupo de noticias ou tipo virtual)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "booleano"
   },
   "browse": {
     "message": "Browser"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Axuda"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Editor de opcións"
+  },
   "ctxMenu_Options.title": {
     "message": "Opcións"
   },
@@ -239,6 +254,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG - Copia de seguranza"
+  },
+  "Edit.tooltip": {
+    "message": "Editar"
+  },
+  "editInfo": {
+    "message": "Fai clic en ✎ para editar os valores. Preme ✓ para gardar ou ESC para cancelar. Os valores booleanos pódense alternar."
   },
   "emailFiles": {
     "message": "Enviar ficheiros por correo electrónico",
@@ -347,6 +368,9 @@
   "filePickerImportMSG": {
     "message": "Seleccionar as mensaxes a importar",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Claves de filtro"
   },
   "Folder.label": {
     "message": "Cartafol"
@@ -494,12 +518,15 @@
     "src": "mboximport"
   },
   "formatWarning": {
-    "message": "Exportando en formato HTML ou texto plano, os anexos non son gardados.\\\nSe desexa gardalos, use o formato EML.\\\nDesexa continuar?\\\n",
+    "message": "Exportando en formato HTML ou texto plano, os anexos non son gardados.\nSe desexa gardalos, use o formato EML.\nDesexa continuar?\n",
     "src": "mboximport"
   },
   "formatWarningImport": {
     "message": "If you use this format, it will not be possible to import the exported messages.\nDo you want to continue?\n",
     "src": "mboximport"
+  },
+  "HeaderDateFormat.label": {
+    "message": "Formato de data da cabeceira"
   },
   "importDone": {
     "message": "Importación Feita",
@@ -562,7 +589,7 @@
     "src": "mboximport"
   },
   "isNewsgroup": {
-    "message": "Característica non dispoñíbel: é posíbel exportar dunha conta  IMAP\\\nou noticias só se está establecido o uso fora de liña",
+    "message": "Característica non dispoñíbel: é posíbel exportar dunha conta  IMAP\nou noticias só se está establecido o uso fora de liña",
     "src": "mboximport"
   },
   "isNotMaildir": {
@@ -578,6 +605,9 @@
   },
   "key": {
     "message": "Índice"
+  },
+  "Key.header": {
+    "message": "Clave"
   },
   "labelmenuMI": {
     "message": "Importar/exportar"
@@ -792,9 +822,18 @@
   "newFilesMode": {
     "message": "Só os fichiros modificados despois da copia de seguranza"
   },
+  "NoAuthor.msg": {
+    "message": "Sen autor"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Sen correo electrónico do autor"
+  },
   "noBackup": {
     "message": "Non foi posíbel realizar a copia de seguranza: comprobe a ruta e os permisos do cartafol de destino",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Sen descifrado"
   },
   "noEML": {
     "message": "Non foi posíbel atopar un ficheiro EML neste directorio",
@@ -805,7 +844,7 @@
     "src": "mboximport"
   },
   "noFolderExport": {
-    "message": "Non foi posíbel exportar.\\\nOs cartafoles seleccionados son de diferentes tipos ou un deles é un cartafol virtual.",
+    "message": "Non foi posíbel exportar.\nOs cartafoles seleccionados son de diferentes tipos ou un deles é un cartafol virtual.",
     "src": "mboximport"
   },
   "noFolderSelected": {
@@ -817,7 +856,7 @@
     "src": "mboximport"
   },
   "nomboxfile": {
-    "message": "non parece ser un ficheiro MBOX\\\nou é un ficheiro MBOX danado",
+    "message": "non parece ser un ficheiro MBOX\nou é un ficheiro MBOX danado",
     "src": "mboximport"
   },
   "noMboxStorage": {
@@ -843,9 +882,18 @@
     "message": "This folder doesn't contain a valid profile",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Sen destinatario"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Sen correo electrónico do destinatario"
+  },
   "noRemoteExport": {
     "message": "Non foi posíbel exportar este cartafol remoto, porque non está en liña.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Sen asunto"
   },
   "nosubjectmsg": {
     "message": "no_subject",
@@ -857,6 +905,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Usar notificacións en lugar da xanela de estado para a exportación de mensaxes seleccionadas"
   },
+  "notNumber.error": {
+    "message": "O valor non é un número"
+  },
   "noWarning": {
     "message": "Non amosar de novo este aviso",
     "src": "mboximport"
@@ -865,6 +916,9 @@
     "message": "Non foi posíbel exportar: o directorio non ten permiso de escritura",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "número"
+  },
   "numEML": {
     "message": "Importáronse os ficheiros eml:",
     "src": "mboximport"
@@ -872,8 +926,11 @@
   "numRetainBackups.msg": {
     "message": "Número de copias de seguridade a conservar:"
   },
+  "object.type": {
+    "message": "obxecto"
+  },
   "offlineWarning": {
-    "message": "Este cartafol está fora de liña.\\\nSó se exportarán as mensaxes locais. Quere continuar?",
+    "message": "Este cartafol está fora de liña.\nSó se exportarán as mensaxes locais. Quere continuar?",
     "src": "mboximport"
   },
   "OK.button": {
@@ -922,7 +979,7 @@
     "message": "${destinatario}"
   },
   "remoteWarning": {
-    "message": "Está a exportar a copia local dun cartafol IMAP ou de Novas.\\\nPoidas que o cartafol non teña dodas as mensaxes do cartafol remoto.\\\nQuere continuar?",
+    "message": "Está a exportar a copia local dun cartafol IMAP ou de Novas.\nPoidas que o cartafol non teña dodas as mensaxes do cartafol remoto.\nQuere continuar?",
     "src": "mboximport"
   },
   "runProfileManager": {
@@ -931,11 +988,17 @@
   "save": {
     "message": "Gardar"
   },
+  "Save.tooltip": {
+    "message": "Gardar"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Gardar os anexos no mesmo directorio coas mensaxes"
   },
   "savedirs": {
     "message": "Exportar directorios"
+  },
+  "SaveFailed.error": {
+    "message": "Fallou o gardado: "
   },
   "sdAll": {
     "message": "Todos"
@@ -1016,6 +1079,9 @@
   "start": {
     "message": "Start import"
   },
+  "string.type": {
+    "message": "cadea"
+  },
   "strip_eml_CR.label": {
     "message": "Elimina CR dos finais de liña para as exportacións de mensaxes eml"
   },
@@ -1043,6 +1109,12 @@
   "title": {
     "message": "ImportExportTools NG - Profile import"
   },
+  "Toggle.tooltip": {
+    "message": "Alternar"
+  },
+  "ToggleFailed.error": {
+    "message": "Fallou a alternancia: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Copia de seguranza"
   },
@@ -1067,6 +1139,9 @@
   "totalMessagesExported.label": {
     "message": "Total de mensaxes exportadas"
   },
+  "Type.header": {
+    "message": "Tipo"
+  },
   "useExtFilenameFormat": {
     "message": "Usa Formato Estendido"
   },
@@ -1075,6 +1150,9 @@
   },
   "utf16Filter": {
     "message": "Filtrar caracteres UTF-16 (símbolos e emojis)"
+  },
+  "Value.header": {
+    "message": "Valor"
   },
   "viewDbgConsole.msg": {
     "message": "  Erros. Ver a consola de depuración (Control-Shift-J)"

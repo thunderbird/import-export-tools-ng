@@ -17,11 +17,25 @@
 // background.js - this kicks off the WindowListener framework
 
 import { openHelp } from "/Modules/miscCmds.mjs";
-import * as prefs from "/Modules/prefCmds.mjs";
-import * as prefMigration from "/Modules/prefMigration.mjs";
-
+import * as prefMgmt from "/Modules/prefMgmt.mjs";
+import { prefCmds } from "./Modules/prefCmds.mjs";
+import * as autoBackup from "./Modules/autoBackup.mjs";
+import { MutexAsync } from "./Modules/mutex-async.mjs";
 import "/Modules/menus.mjs";
 import "/Modules/wextAPI.mjs";
+
+
+async function getThunderbirdVersion() {
+	let browserInfo = await messenger.runtime.getBrowserInfo();
+	let parts = browserInfo.version.split(".");
+	return {
+		major: parseInt(parts[0]),
+		minor: parseInt(parts[1]),
+		revision: parts.length > 2 ? parseInt(parts[2]) : 0,
+	};
+}
+
+window.getThunderbirdVersion = getThunderbirdVersion;
 
 // now start
 main();
@@ -36,7 +50,8 @@ browser.runtime.onInstalled.addListener(async (info) => {
 	await new Promise(resolve => window.setTimeout(resolve, 100));
 
 	// add option to not show help - #458
-	if (await prefs.getPref("help.showOnInstallAndUpdate")) {
+	let showOnInstallAndUpdate = await prefCmds.getPref("help.showOnInstallAndUpdate")
+	if (showOnInstallAndUpdate || showOnInstallAndUpdate == null) {
 		await openHelp({ opentype: "tab" });
 	}
 });
@@ -44,15 +59,17 @@ browser.runtime.onInstalled.addListener(async (info) => {
 async function main() {
 	console.log(`ImportExportTools NG v${browser.runtime.getManifest().version}`);
 
-	messenger.WindowListener.registerDefaultPrefs("defaults/preferences/prefs.js");
-
-	// legacy pref migration for v15
-	prefMigration.legacyPrefMigration();
 
 	await browser.LegacyHelper.registerGlobalUrls([
 		["resource", "ietng", "."],
 	]);
 
+	//messenger.WindowListener.registerDefaultPrefs("defaults/preferences/prefs.js");
+
+	// create a global preference mutex to be used by prefCmds
+	window.gPrefsMutex = new MutexAsync({ warnOnOverlap: true });
+
+	await prefMgmt.initializePrefs();
 
 	// Register all necessary content, Resources, and locales
 
@@ -69,9 +86,15 @@ async function main() {
 		"chrome://messenger/content/messenger.xhtml",
 		"chrome://mboximport/content/mboximport/messengerOL.js");
 
-	messenger.WindowListener.registerWindow(
-		"chrome://messenger/content/SearchDialog.xhtml",
-		"chrome://mboximport/content/mboximport/SearchDialogOL.js");
+	if ((await getThunderbirdVersion()).major > 159) {
+		messenger.WindowListener.registerWindow(
+			"chrome://messenger/content/searchDialog.xhtml",
+			"chrome://mboximport/content/mboximport/SearchDialogOL.js");
+	} else {
+		messenger.WindowListener.registerWindow(
+			"chrome://messenger/content/SearchDialog.xhtml",
+			"chrome://mboximport/content/mboximport/SearchDialogOL.js");
+	}
 
 	messenger.WindowListener.registerWindow(
 		"chrome://messenger/content/messengercompose/messengercompose.xhtml",
@@ -82,4 +105,8 @@ async function main() {
 		"chrome://mboximport/content/mboximport/messageWindowOL.js");
 
 	messenger.WindowListener.startListening();
+
+	// autoBackup
+	await autoBackup.initBackupScheduler();
+
 }

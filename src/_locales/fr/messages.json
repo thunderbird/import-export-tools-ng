@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "À la fermeture"
   },
+  "backupOverdue.label": {
+    "message": "Une sauvegarde est en suspens.\n\nCliquez sur [OK] pour effectuer une sauvegarde maintenant.\nCliquez sur [Annuler] pour attendre le moment prévu.\n\nProchaine sauvegarde : "
+  },
   "backupSettings": {
     "message": "Paramètres de sauvegarde"
   },
+  "backupStartingIn.label": {
+    "message": "La sauvegarde débutera dans 15 secondes…"
+  },
   "backupTab": {
     "message": "Sauvegarde"
+  },
+  "backupTime.label": {
+    "message": "Heure de sauvegarde "
   },
   "backupType": {
     "message": "Contenu de la sauvegarde "
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Impossible d’importer dans ce dossier (type imap, virtuel ou groupe de discussion)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "booléen"
   },
   "browse": {
     "message": "Parcourir…"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Aide"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Éditeur de préférences"
+  },
   "ctxMenu_Options.title": {
     "message": "Options"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG · Sauvegarde"
+  },
+  "Edit.tooltip": {
+    "message": "Modifier"
+  },
+  "editInfo": {
+    "message": "Cliquer sur ✎ pour modifier les valeurs. Cliquer sur ✓ pour enregistrer ou appuyer sur Échap pour annuler. Les valeurs booléennes peuvent être inversées."
   },
   "emailFiles": {
     "message": "Fichiers de courriel",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "Sélectionner les messages à importer",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Filtrer les préférences"
   },
   "Folder.label": {
     "message": "Dossier"
@@ -500,6 +524,9 @@
     "message": "Si vous utilisez ce format, il ne sera pas possible d’importer les messages exportés.\nSouhaitez-vous continuer ?\n",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "Format de la date dans l’en-tête "
+  },
   "importDone": {
     "message": "Importation effectuée",
     "src": "mboximport"
@@ -523,7 +550,7 @@
     "message": "Importation en cours…"
   },
   "indexCSVdateFormat": {
-    "message": "Format de la date pour CSV et index :"
+    "message": "Format de la date dans les fichiers CSV et index HTML :"
   },
   "indexFmtToken": {
     "message": "${index}"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "Index"
+  },
+  "Key.header": {
+    "message": "Préférence"
   },
   "labelmenuMI": {
     "message": "ImportExportTools NG"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "Uniquement les fichiers modifiés depuis la dernière sauvegarde"
   },
+  "NoAuthor.msg": {
+    "message": "auteur inconnu"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "adresse auteur inconnue"
+  },
   "noBackup": {
     "message": "Impossible d’effectuer la sauvegarde, vérifiez le chemin et les autorisations du dossier de destination.",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "sans déchiffrement"
   },
   "noEML": {
     "message": "Aucun fichier eml trouvé dans ce dossier",
@@ -842,9 +881,18 @@
     "message": "Ce dossier ne contient pas de profil valide.",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "destinataire inconnu"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "adresse destinataire inconnue"
+  },
   "noRemoteExport": {
     "message": "Impossible d’exporter ce dossier distant, car il n’est pas en ligne.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "sans sujet"
   },
   "nosubjectmsg": {
     "message": "sans_sujet",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Utiliser les notifications plutôt que la fenêtre d’état pour l’exportation des messages sélectionnés"
   },
+  "notNumber.error": {
+    "message": "la valeur n’est pas un nombre."
+  },
   "noWarning": {
     "message": "Ne plus afficher cet avertissement",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "Exportation impossible : pas de droit d’écriture dans le dossier",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "nombre"
+  },
   "numEML": {
     "message": "Fichiers eml importés :",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "Nombre de sauvegardes à conserver :"
+  },
+  "object.type": {
+    "message": "objet"
   },
   "offlineWarning": {
     "message": "Ce dossier est hors ligne.\nSeuls les messages enregistrés localement seront exportés.\nÊtes-vous sûr de vouloir continuer ?",
@@ -930,11 +987,17 @@
   "save": {
     "message": "Mode de sauvegarde "
   },
+  "Save.tooltip": {
+    "message": "Enregistrer"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Enregistrer les pièces jointes dans le même dossier que les messages"
   },
   "savedirs": {
     "message": "Dossiers d’exportation"
+  },
+  "SaveFailed.error": {
+    "message": "Échec de l’enregistrement – "
   },
   "sdAll": {
     "message": "Tout"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Lancer l’importation"
   },
+  "string.type": {
+    "message": "chaîne"
+  },
   "strip_eml_CR.label": {
     "message": "Supprimer les retours à la ligne pour les exportations de messages eml"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG · Importation de profil"
   },
+  "Toggle.tooltip": {
+    "message": "Inverser"
+  },
+  "ToggleFailed.error": {
+    "message": "Échec de l’inversion – "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Effectuer une sauvegarde"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "Total des messages exportés"
   },
+  "Type.header": {
+    "message": "Type"
+  },
   "useExtFilenameFormat": {
     "message": "Utiliser un format avancé"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "Filtrer les caractères UTF-16 (symboles et émojis)"
+  },
+  "Value.header": {
+    "message": "Valeur"
   },
   "viewDbgConsole.msg": {
     "message": "  erreurs, consultez la console d’erreurs (Ctrl+Maj+J)."

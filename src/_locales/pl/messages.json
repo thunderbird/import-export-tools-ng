@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "Kopia zapasowa przy wyjściu"
   },
+  "backupOverdue.label": {
+    "message": "Kopia zapasowa jest spóźniona.\n\nCzy chcesz wykonać kopię zapasową teraz,\nczy poczekać do zaplanowanego czasu?\n\nNastępna kopia zapasowa: "
+  },
   "backupSettings": {
     "message": "Ustawienia tworzenia kopii zapasowej"
   },
+  "backupStartingIn.label": {
+    "message": "Tworzenie kopii zapasowej rozpocznie się za 15 sekund…"
+  },
   "backupTab": {
     "message": "Harmonogram"
+  },
+  "backupTime.label": {
+    "message": "Czas tworzenia kopii zapasowej"
   },
   "backupType": {
     "message": "Zawartość kopii zapasowej"
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Nie udało się zaimportować do tego folderu (IMAP, NEWS lub wirtualny)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "wartość logiczna"
   },
   "browse": {
     "message": "Browser"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Pomoc"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Edytor opcji"
+  },
   "ctxMenu_Options.title": {
     "message": "Opcje"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "Tworzenie kopii zapasowej"
+  },
+  "Edit.tooltip": {
+    "message": "Redagować"
+  },
+  "editInfo": {
+    "message": "Kliknij ✎, aby edytować wartości. Naciśnij ✓, aby zapisać, lub ESC, aby anulować. Wartości logiczne można przełączać."
   },
   "emailFiles": {
     "message": "Pliki wiadomości",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "Wybierz wiadomości do zaimportowania",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Klawisze filtrów"
   },
   "Folder.label": {
     "message": "Falcówka"
@@ -500,6 +524,9 @@
     "message": "If you use this format, it will not be possible to import the exported messages.\nDo you want to continue?\n",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "Format daty nagłówka"
+  },
   "importDone": {
     "message": "Importuj gotowe",
     "src": "mboximport"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "Indeks"
+  },
+  "Key.header": {
+    "message": "Klawisz"
   },
   "labelmenuMI": {
     "message": "Import/Eksport"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "tylko pliki zmienione od czasu ostatniej kopii"
   },
+  "NoAuthor.msg": {
+    "message": "Brak autora"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Brak adresu e-mail autora"
+  },
   "noBackup": {
     "message": "Nie udało się wykonać kopii zapasowej. Sprawdź ścieżkę i uprawnienia do katalogu docelowego.",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Brak odszyfrowywania"
   },
   "noEML": {
     "message": "Nie znaleziono pliku eml w tym katalogu",
@@ -842,9 +881,18 @@
     "message": "This folder doesn't contain a valid profile",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Brak odbiorcy"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Brak adresu e-mail odbiorcy"
+  },
   "noRemoteExport": {
     "message": "Nie udało się wyeksportować tego folderu, ponieważ nie jest dostępny.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Brak tematu"
   },
   "nosubjectmsg": {
     "message": "bez_tematu",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Użyj powiadomień zamiast okna statusu dla wybranych wiadomości eksportowych"
   },
+  "notNumber.error": {
+    "message": "Wartość nie jest liczbą"
+  },
   "noWarning": {
     "message": "Nie pokazuj więcej tego ostrzeżenia",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "Nie można wyeksportować – brak uprawnień do zapisu w katalogu",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "numer"
+  },
   "numEML": {
     "message": "Zaimportowano plików eml:",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "Liczba kopii zapasowych do zachowania:"
+  },
+  "object.type": {
+    "message": "obiekt"
   },
   "offlineWarning": {
     "message": "Ten folder jest niedostępny.\nTylko wiadomości dostępne lokalnie zostaną wyeksportowane.\nCzy chcesz kontynuować?",
@@ -930,11 +987,17 @@
   "save": {
     "message": "Zapisuj"
   },
+  "Save.tooltip": {
+    "message": "Ratować"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Zapisz załączniki w tym samym katalogu, co wiadomości"
   },
   "savedirs": {
     "message": "Foldery eksportu"
+  },
+  "SaveFailed.error": {
+    "message": "Zapisywanie nie powiodło się: "
   },
   "sdAll": {
     "message": "Wszystko"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Start import"
   },
+  "string.type": {
+    "message": "smyczkowy"
+  },
   "strip_eml_CR.label": {
     "message": "Usuń CR z zakończeń linii dla eksportu wiadomości eml"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG - Profile import"
   },
+  "Toggle.tooltip": {
+    "message": "Dźwignia kolankowa"
+  },
+  "ToggleFailed.error": {
+    "message": "Przełączanie nieudane: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Kopia zapasowa"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "Łączna liczba wyeksportowanych wiadomości"
   },
+  "Type.header": {
+    "message": "Typ"
+  },
   "useExtFilenameFormat": {
     "message": "Użyj rozszerzonego formatu"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "Filtruj znaki UTF-16 (symbole i emotikony)"
+  },
+  "Value.header": {
+    "message": "Wartość"
   },
   "viewDbgConsole.msg": {
     "message": "  Błędy. Wyświetl konsolę debugowania (Control-Shift-J)"

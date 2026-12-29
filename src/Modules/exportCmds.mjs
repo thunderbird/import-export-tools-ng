@@ -34,14 +34,14 @@
 
 import { logging, log } from "./loggingWext.mjs";
 import { createExportTask } from "./importExportTasks.mjs";
-import * as prefs from "./prefCmds.mjs";
+import { prefCmds } from "./prefCmds.mjs";
 import { strftime } from "./strftime.mjs";
 import * as ui from "./ui.mjs";
 import { Ci } from "/Modules/CiConstants.js";
 
 
-const os = navigator.platform.toLowerCase();
-const osPathSeparator = os.includes("win")
+const os = navigator.userAgent;
+const osPathSeparator = os.includes("Windows")
   ? "\\"
   : "/";
 
@@ -51,9 +51,9 @@ export async function exportFolders(ctxEvent, tab, functionParams) {
   gAbort = false;
 
   try {
-    logging.init({ logTypes: await prefs.getPref("debug.logTypes") });
+    logging.init({ logTypes: await prefCmds.getPref("debug.logTypes") });
 
-    const notificationsForExpFolders = await prefs.getPref("ui.notificationsForExpFolders");
+    const notificationsForExpFolders = await prefCmds.getPref("ui.exportStatus.folders.useNotificationsNoWindow");
 
     log("msgs msgs2", "Start Export folders\nFolders:")
 
@@ -79,11 +79,11 @@ export async function exportFolders(ctxEvent, tab, functionParams) {
     let usePredefinedExportDir;
     let exportDir;
     if (functionParams.expMethod == "selectedMsgs") {
-      usePredefinedExportDir = await prefs.getPref("exportMSG.use_dir");
-      exportDir = await prefs.getPref("exportMSG.dir");
+      usePredefinedExportDir = await prefCmds.getPref("export.general.useDefaultSelectedMsgsExportDir");
+      exportDir = await prefCmds.getPref("export.general.defaultSelectedMsgsExportDir");
     } else {
-      usePredefinedExportDir = await prefs.getPref("exportEML.use_dir");
-      exportDir = await prefs.getPref("exportEML.dir");
+      usePredefinedExportDir = await prefCmds.getPref("export.general.useDefaultFolderExportDir");
+      exportDir = await prefCmds.getPref("export.general.defaultFolderExportDir");
     }
     if (usePredefinedExportDir && exportDir != "") {
       expTask.generalConfig.exportDirectory = exportDir;
@@ -315,82 +315,102 @@ export async function exportSelectedMsgs(ctxEvent, tab, functionParams) {
   try {
     gAbort = false;
 
-    logging.init({ logTypes: await prefs.getPref("debug.logTypes") });
+    logging.init({ logTypes: await prefCmds.getPref("debug.logTypes") });
 
     log("msgs msgs2", "Start Export selected messages\nFolder:")
 
     log("test", ctxEvent, "ctxEvent")
     log("test", tab, "tab")
     log("test", ctxEvent?.displayedFolder, "displayedFolder")
-    let currentFolder = ctxEvent?.displayedFolder;
 
-    if (currentFolder == undefined) {
-      console.error("IETNG: displayedFolder is undefined, trying mailTabs");
-      let currentMailtab = await messenger.mailTabs.getCurrent();
-      if (currentMailtab && currentMailtab.displayedFolder) {
-        console.warn("IETNG: Using mailTabs.displayedFolder - Please Report!");
-        currentFolder = currentMailtab.displayedFolder;
-        let rv = await browser.AsyncPrompts.asyncAlert(browser.i18n.getMessage("warning.msg"), `ctxEvent.displayedFolder undefined using mailTabs.displayedFolder `);;
+    const notificationsForExpSelMsgs = await prefCmds.getPref("ui.exportStatus.selectedMsgs.useNotificationsNoWindow");
 
-      } else if (!currentMailtab) {
-        console.log("currentMailtab is undefined, giving up")
-        let rv = await browser.AsyncPrompts.asyncAlert(browser.i18n.getMessage("warning.msg"), `Both ctxEvent.displayedFolder and\nmailTabs.displayedFolder undefined \nGiving up`);;
-        try {
-          browser.ExportMessages.onExpUpdate.removeListener(_updateListener);
-        } catch (ex) { }
-        return;
-      }
-    }
+    let folderSet;
+    let totalFolderCount;
+    let selectedMsgs;
+    let selMsgCnt;
 
-    const notificationsForExpSelMsgs = await prefs.getPref("ui.notificationsForExpSelMsgs");
+    // handle message pane, tab and window pageUrl context
 
-    // only displayedFolder
-    let folderSet = await _getFolderSet([currentFolder], functionParams);
-    let totalFolderCount = folderSet.length;
+    if (ctxEvent.pageUrl) {
+      log("msgs msgs2", "Using pageUrl context");
 
-    log("msgs msgs2", ` Folder: ${folderSet[0].exportPath}`)
-
-    // Cruddy way to get selected msg cnt
-    // We have to workaround an error with mailTabs.getSelectedMessages()
-    // intermittently and not that rarely, it will return 
-    // a zero length messages list. This appears only happen when 
-    // a single message is selected. We therefore assume a zero length 
-    // is an error and use ctxEvent.selectedMessages from the menu operation.
-    // Because there will be no iteration over the list, we we can
-    // reuse it in _msgIterateBatch
-
-    let selMsgCnt = (await messenger.mailTabs.getSelectedMessages())?.messages.length;
-    let selectedMsgs = await messenger.mailTabs.getSelectedMessages()
-
-    console.log("selected msgs", selectedMsgs)
-    if (!selMsgCnt) {
-      console.log("use ctxEvent.selectedMessages");
-      folderSet[0].totalMsgCount = ctxEvent.selectedMessages.messages.length;
-      selectedMsgs = ctxEvent.selectedMessages;
+      selMsgCnt = 1;
+      let displayedMsg = await messenger.messageDisplay.getDisplayedMessage(tab.id);
+      selectedMsgs = { id: null, messages: [displayedMsg] };
+      folderSet = await _getFolderSet([displayedMsg.folder], functionParams);
+      totalFolderCount = 1;
+      folderSet[0].totalMsgCount = 1;
     } else {
-      console.log("use getSelectedMessages");
-      folderSet[0].totalMsgCount = 0;
+      log("msgs msgs2", "Using ctxExent.selectedMessages or mailTabs.getSelectedMessages");
 
-      let msgListPage;
-      do {
-        if (!msgListPage) {
-          msgListPage = await messenger.mailTabs.getSelectedMessages()
-          //msgListPage = ctxEvent.selectedMessages;
-          folderSet[0].totalMsgCount = msgListPage.messages.length;
-          console.log(msgListPage)
-        } else {
-          msgListPage = await messenger.messages.continueList(msgListPage.id);
-          folderSet[0].totalMsgCount += msgListPage.messages.length;
-          //console.log(msgListPage)
+      let currentFolder = ctxEvent?.displayedFolder;
+
+      if (currentFolder == undefined) {
+        console.error("IETNG: displayedFolder is undefined, trying mailTabs");
+        let currentMailtab = await messenger.mailTabs.getCurrent();
+        if (currentMailtab && currentMailtab.displayedFolder) {
+          console.warn("IETNG: Using mailTabs.displayedFolder - Please Report!");
+          currentFolder = currentMailtab.displayedFolder;
+          let rv = await browser.AsyncPrompts.asyncAlert(browser.i18n.getMessage("warning.msg"), `ctxEvent.displayedFolder undefined using mailTabs.displayedFolder `);;
+
+        } else if (!currentMailtab) {
+          console.log("currentMailtab is undefined, giving up")
+          let rv = await browser.AsyncPrompts.asyncAlert(browser.i18n.getMessage("warning.msg"), `Both ctxEvent.displayedFolder and\nmailTabs.displayedFolder undefined \nGiving up`);;
+          try {
+            browser.ExportMessages.onExpUpdate.removeListener(_updateListener);
+          } catch (ex) { }
+          return;
         }
-      } while (msgListPage.id);
+      }
+
+
+      // only displayedFolder
+      folderSet = await _getFolderSet([currentFolder], functionParams);
+      totalFolderCount = folderSet.length;
+
+      log("msgs msgs2", ` Folder: ${folderSet[0].exportPath}`)
+
+      // Cruddy way to get selected msg cnt
+      // We have to workaround an error with mailTabs.getSelectedMessages()
+      // intermittently and not that rarely, it will return 
+      // a zero length messages list. This appears only happen when 
+      // a single message is selected. We therefore assume a zero length 
+      // is an error and use ctxEvent.selectedMessages from the menu operation.
+      // Because there will be no iteration over the list, we we can
+      // reuse it in _msgIterateBatch
+
+      selMsgCnt = (await messenger.mailTabs.getSelectedMessages())?.messages.length;
+      selectedMsgs = await messenger.mailTabs.getSelectedMessages()
+
+      if (!selMsgCnt) {
+        //console.log("use ctxEvent.selectedMessages");
+        folderSet[0].totalMsgCount = ctxEvent.selectedMessages.messages.length;
+        selectedMsgs = ctxEvent.selectedMessages;
+      } else {
+        //console.log("use getSelectedMessages");
+        folderSet[0].totalMsgCount = 0;
+
+        let msgListPage;
+        do {
+          if (!msgListPage) {
+            msgListPage = await messenger.mailTabs.getSelectedMessages()
+            //msgListPage = ctxEvent.selectedMessages;
+            folderSet[0].totalMsgCount = msgListPage.messages.length;
+          } else {
+            msgListPage = await messenger.messages.continueList(msgListPage.id);
+            folderSet[0].totalMsgCount += msgListPage.messages.length;
+            //console.log(msgListPage)
+          }
+        } while (msgListPage.id);
+      }
+
+      if (ctxEvent.selectedMessages) {
+        selectedMsgs = ctxEvent.selectedMessages;
+      }
+      // end 
     }
 
-    if (ctxEvent.selectedMessages) {
-      selectedMsgs = ctxEvent.selectedMessages;
-    }
-
-    selectedMsgs
     let totalMsgCount = 0;
 
     folderSet.forEach(folder => {
@@ -400,8 +420,8 @@ export async function exportSelectedMsgs(ctxEvent, tab, functionParams) {
     var expTask = await createExportTask(functionParams, ctxEvent, folderSet);
 
     // get export directory
-    let useSelectedMsgsExportDir = await prefs.getPref("exportMSG.use_dir");
-    let selectedMsgsExportDir = await prefs.getPref("exportMSG.dir");
+    let useSelectedMsgsExportDir = await prefCmds.getPref("export.general.useDefaultSelectedMsgsExportDir");
+    let selectedMsgsExportDir = await prefCmds.getPref("export.general.defaultSelectedMsgsExportDir");
     if (useSelectedMsgsExportDir && selectedMsgsExportDir != "") {
       expTask.generalConfig.exportDirectory = selectedMsgsExportDir;
     } else {
@@ -884,8 +904,8 @@ async function _getprocessedMsg(expTask, msgId, msg) {
             }
             htmlParts.push({ contentType: part.contentType, body: part?.body });
           }
-          if (expTask.expType != "pdf" && part.contentType == "text/plain" && part?.body) {
-            textParts.push({ contentType: part.contentType, body: part?.body });
+          if (expTask.expType != "pdf" && part.contentType == "text/plain") {
+            textParts.push({ contentType: part.contentType, body: part?.body || "" });
           }
 
           if (part.headers["content-disposition"] && part.headers["content-disposition"][0].includes("inline")) {
@@ -903,7 +923,6 @@ async function _getprocessedMsg(expTask, msgId, msg) {
           }
 
           if (part.headers["content-disposition"] && part.headers["content-disposition"][0].includes("attachment")) {
-
             let attachmentBody = await browser.messages.getAttachmentFile(msgId, part.partName);
             attachmentParts.push({ partType: "attachment", contentType: part.contentType, partBody: attachmentBody, name: part.name });
           }
@@ -1005,19 +1024,19 @@ async function _processBodyForHTML(expTask, msg, msgBody, msgBodyType, extraHead
       // wrap body with <html><body>
       msgBody = `<html>\n<head><title>${extraHeaders.fullSubject}</title></head>\n<body>\n${msgBody}\n</body>\n</html>`;
     }
-    
+
     // add title if missing 
     if (!/<TITLE[^>]*>/i.test(msgBody)) {
       // check if we have a head block
       if (!/<HEAD[^>]*>/i.test(msgBody)) {
         // add head and title
-        msgBody = msgBody.replace(/(<HTML[^>]*?>)/i,`$1<head><title>${extraHeaders.fullSubject}</title></head>\n`);        
+        msgBody = msgBody.replace(/(<HTML[^>]*?>)/i, `$1<head><title>${extraHeaders.fullSubject}</title></head>\n`);
       } else {
         // head, but no title
-        msgBody = msgBody.replace(/(<HEAD[^>]*?>)/i,`$1\n<title>${extraHeaders.fullSubject}</title>\n`);
+        msgBody = msgBody.replace(/(<HEAD[^>]*?>)/i, `$1\n<title>${extraHeaders.fullSubject}</title>\n`);
       }
     }
-    
+
     return _insertHdrTable(expTask, msg, msgBody, msgBodyType, extraHeaders);
   }
   // we have text/plain
@@ -1046,7 +1065,7 @@ async function _processBodyForPlaintext(expTask, msg, msgBody, msgBodyType, extr
 
 async function _insertHdrTable(expTask, msg, msgBody, msgBodyType, extraHeaders) {
 
-  let author = msg.author.replaceAll('"',"");
+  let author = msg.author.replaceAll('"', "");
   let date = strftime.strftime(expTask.hdrDateFormat, new Date(msg.date));
   let recipients;
   if (msg.recipients == []) {
@@ -1070,7 +1089,7 @@ async function _insertHdrTable(expTask, msg, msgBody, msgBodyType, extraHeaders)
 
   let replyTo;
   if (extraHeaders["reply-to"] && extraHeaders["reply-to"][0]) {
-   replyTo = extraHeaders["reply-to"][0].replaceAll('"', '');
+    replyTo = extraHeaders["reply-to"][0].replaceAll('"', '');
   }
 
   // header localization 
@@ -1094,7 +1113,7 @@ async function _insertHdrTable(expTask, msg, msgBody, msgBodyType, extraHeaders)
 
 
   if (expTask.expType == "html") {
-    let subjectHTML = _encodeSpecialTextToHTML(extraHeaders.fullSubject);
+    let subjectHTML = _encodeSpecialTextToHTML(extraHeaders.fullSubject || "[No Subject]");
     let dateHTML = _encodeSpecialTextToHTML(date);
     let authorHTML = _encodeSpecialTextToHTML(author);
     let recipientsHTML = _encodeSpecialTextToHTML(recipients);
@@ -1139,7 +1158,7 @@ async function _insertHdrTable(expTask, msg, msgBody, msgBodyType, extraHeaders)
   // plaintext export
 
   let hdr = "";
-  hdr += `${hdrSubject}:  ${extraHeaders.fullSubject}\r\n`;
+  hdr += `${hdrSubject}:  ${extraHeaders.fullSubject || "[No Subject]"}\r\n`;
   hdr += `${hdrFrom}:  ${author}\r\n`;
   hdr += `${hdrTo}:  ${recipients}\r\n`;
   hdr += `${hdrDate}:  ${date}\r\n`;
@@ -1212,6 +1231,11 @@ async function _createIndex(expTask, msgListLog) {
     const dateHdr = browser.i18n.getMessage("msgHdr.Date");
     const sizeStr = browser.i18n.getMessage("Size");
     const folderStr = browser.i18n.getMessage("Folder.label");
+    const NoSubjectStr = browser.i18n.getMessage("NoSubject.msg");
+    const NoDecryptionStr = browser.i18n.getMessage("NoDecryption.msg");
+    const NoAuthorStr = browser.i18n.getMessage("NoAuthor.msg");
+    const NoRecipientStr = browser.i18n.getMessage("NoRecipient.msg");
+
 
     let indexData = "";
     let titleDate = strftime.strftime(expTask.index.dateFormat, new Date());
@@ -1219,6 +1243,7 @@ async function _createIndex(expTask, msgListLog) {
     let styles = '<style>\r\n';
     styles += 'table { border-collapse: collapse; }\r\n';
     styles += `table.sortable th::after, th.sorttable_sorted::after, th.sorttable_sorted_reverse::after { content: " ";  display: inline-block; width: 20px;  height: 16px;}`;
+    //styles += `table.sortable th:not(.sorttable_sorted):not(.sorttable_sorted_reverse):not(.sorttable_nosort):after { content: " \\25B4\\25BE" }`;
     styles += `th.sorttable_sorted::after { background: no-repeat url(${downArrowIcon}); background-size: 80%; float: right; padding-bottom: -8px}`;
     styles += `th.sorttable_sorted_reverse::after { background: no-repeat url(${upArrowIcon}); background-size: 80%; float: right}`;
     styles += `#sorttable_sortfwdind, #sorttable_sortrevind { display: none; }`;
@@ -1227,8 +1252,10 @@ async function _createIndex(expTask, msgListLog) {
     styles += 'th, td { padding: 4px; text-align: left; vertical-align: center; }\r\n';
     styles += 'tr:nth-child(even) { background-color: #f0f0f0; }\r\n';
     styles += 'tr:nth-child(odd) { background-color: #fff; }\r\n';
-    styles += 'tr>:nth-child(5) { text-align: center; }\r\n';
+    styles += 'tr>:nth-child(5) { text-align: center; padding-right: 0px;}\r\n';
     styles += 'tr>:nth-child(6) { text-align: right; }\r\n';
+    styles += 'th:first-child, td:first-child  { width: 350px; min-width: 350px; max-width: 350px; overflow-wrap: break-word;}\r\n';
+
     styles += '.msgError { background-color: red !important; color: white;}\r\n';
     styles += 'a:link { text-decoration: none;}\n';
     styles += '.msgError a:link { color:rgb(198, 198, 230);}\n';
@@ -1242,14 +1269,14 @@ async function _createIndex(expTask, msgListLog) {
     indexData += `<title>${folderStr} : ${expTask.folders[expTask.currentFolderIndex].name}</title>\n</head>\n<body>\n`;
     indexData += `<h2>${folderStr} : ${expTask.folders[expTask.currentFolderIndex].name}&nbsp;&nbsp;&nbsp;&nbsp;${dateHdr} : ${titleDate}</h2>\n`;
 
-    indexData += '<table width="99%" border="1" class="sortable">\n';
+    indexData += '<table width="99%" border="1" class="sortable" style2="table-layout: fixed">\n';
 
-    indexData += "<tr><th><b>" + subjectHdr + "</b></th>"; // Subject
+    indexData += "<tr><th style=''><b>" + subjectHdr + "</b></th>"; // Subject
     indexData += "<th><b>" + fromHdr + "</b></th>"; // From
     indexData += "<th><b>" + toHdr + "</b></th>"; // To
     indexData += "<th id='dateHdr'><b>" + dateHdr + "</b></th>"; // Date
 
-    indexData += "<th style='padding-left: 12px;' class='sorttable_nosort' ><b>" + "<img src='" + attIcon + "' height='20px' width='20px'></b></th>"; // Attachment
+    indexData += "<th style='padding-left: 14px; ' class='sorttable_nosort' >" + "<img src='" + attIcon + "' height='18px' width='18px'></th>"; // Attachment
 
     indexData += "<th><b>" + sizeStr + "</b></th>"; // Attachment
 
@@ -1266,9 +1293,16 @@ async function _createIndex(expTask, msgListLog) {
         errClass = " class='msgError' ";
       }
 
+      let author;
+      if (msgItem.headers.author == "" || !msgItem.headers.author) {
+        author = `[${NoAuthorStr}]`;
+      } else {
+        author = msgItem.headers.author;
+      }
+
       let recipients;
-      if (msgItem.headers.recipients == []) {
-        recipients = "(none)";
+      if (msgItem.headers.recipients == [] || msgItem.headers.recipients == "") {
+        recipients = `[${NoRecipientStr}]`;
       } else {
         recipients = msgItem.headers.recipients.map(recipient => {
           recipient = recipient.slice(0, 50)
@@ -1298,17 +1332,23 @@ async function _createIndex(expTask, msgListLog) {
       }
 
       let fullSubject = msgItem.headers.subject;
-      if (fullSubject.startsWith(".")) {
-        fullSubject = "[No Decryption]" + fullSubject;
+      // tbd, should be done with flag
+      if (fullSubject == "...") {
+        fullSubject = `[${NoDecryptionStr}]` + fullSubject;
       }
-      let aHref = `<a href="${relUrl}">${_encodeSpecialTextToHTML(fullSubject).slice(0, 50)}</a>`;
+      
+      if (!fullSubject || fullSubject == "") {
+        fullSubject = `[${NoSubjectStr}]`;
+      }
+
+      let aHref = `<a href="${relUrl}">${_encodeSpecialTextToHTML(fullSubject)}</a>`;
 
       let attachments = "";
       if (msgItem.hasAttachments) {
         attachments = msgItem.hasAttachments;
       }
-      indexData += `\n<tr ${errClass}><td width="18%" sorttable_customkey="${fullSubject}">${aHref}</td>`;
-      indexData += "\n<td>" + _encodeSpecialTextToHTML(msgItem.headers.author.slice(0, 50).replaceAll('"', '')) + "</td>";
+      indexData += `\n<tr ${errClass}><td sorttable_customkey="${fullSubject}">${aHref}</td>`;
+      indexData += "\n<td>" + _encodeSpecialTextToHTML(author.slice(0, 50).replaceAll('"', '')) + "</td>";
       indexData += "\n<td>" + recipients + "</td>";
       indexData += `\n<td style='text-align: right;' sorttable_customkey="${strftime.strftime("%s", msgItem.headers.date)}" nowrap>${strftime.strftime(expTask.index.dateFormat, msgItem.headers.date)}</td>`;
       indexData += "\n<td>" + attachments + "</td>";

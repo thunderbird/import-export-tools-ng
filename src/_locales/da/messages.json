@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "Sikkerhedskopier ved afslutning"
   },
+  "backupOverdue.label": {
+    "message": "Tidspunktet for en sikkerhedskopiering er overskredet.\n\nVil du udføre en sikkerhedskopiering nu eller\nvente til det planlagte tidspunkt?\n\nNæste sikkerhedskopiering:  "
+  },
   "backupSettings": {
     "message": "Indstillinger for sikkerhedskopiering"
   },
+  "backupStartingIn.label": {
+    "message": "Sikkerhedskopieringen starter om 15 sekunder…"
+  },
   "backupTab": {
     "message": "Planlægning af sikkerhedskopiering"
+  },
+  "backupTime.label": {
+    "message": "Tidspunkt for sikkerhedskopiering"
   },
   "backupType": {
     "message": "Indhold af sikkerhedskopi"
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Import til denne mappe er ikke mulig (imap, nyhedsgruppe eller virtuel type)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "boolsk"
   },
   "browse": {
     "message": "Gennemse…"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Hjælp"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Indstillingsredigering"
+  },
   "ctxMenu_Options.title": {
     "message": "Indstillinger"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG - Sikkerhedskopier"
+  },
+  "Edit.tooltip": {
+    "message": "Rediger"
+  },
+  "editInfo": {
+    "message": "Klik på ✎ for at redigere værdier. Klik på ✓ for at gemme, eller tryk på ESC for at annullere. Boolske værdier kan slås til/fra."
   },
   "emailFiles": {
     "message": "Mailfiler",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "Vælg meddelelserne til import",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Filtrer nøgler"
   },
   "Folder.label": {
     "message": "Mappe"
@@ -500,6 +524,9 @@
     "message": "Hvis du bruger dette format, vil det ikke være muligt at importere de eksporterede meddelelser.\nVil du fortsætte?\n",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "Datoformat for header"
+  },
   "importDone": {
     "message": "Import færdig",
     "src": "mboximport"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "Indeks"
+  },
+  "Key.header": {
+    "message": "Nøgle"
   },
   "labelmenuMI": {
     "message": "ImportEksportTools"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "Kun filer der er ændret siden seneste sikkerhedskopi"
   },
+  "NoAuthor.msg": {
+    "message": "Ingen afsender"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Ingen mailadresse for afsender]"
+  },
   "noBackup": {
     "message": "Kunne ikke tage sikkerhedskopier: Undersøg destinationsmappes sti og og tilladelser",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Ingen dekryptering"
   },
   "noEML": {
     "message": "Der blev ikke fundet nogen eml-fil i denne mappe",
@@ -842,9 +881,18 @@
     "message": "Denne mappe indeholder ikke en gyldig profil",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Ingen modtager"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Ingen mailadresse for modtager]"
+  },
   "noRemoteExport": {
     "message": "Kunne ikke eksportere denne fjernmappe da den ikke er online.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Intet emne"
   },
   "nosubjectmsg": {
     "message": "intet_emne",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Vis en meddelelse i stedet for statusvindue til eksport af valgte meddelelser"
   },
+  "notNumber.error": {
+    "message": "Værdi er ikke et tal"
+  },
   "noWarning": {
     "message": "Vis ikke denne advarsel igen",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "Ude at stand til at eksportere: ingen skrivetilladelse i denne mappe",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "antal"
+  },
   "numEML": {
     "message": "Eml-filer importeret:",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "Antal sikkerhedskopier, der skal beholdes:"
+  },
+  "object.type": {
+    "message": "objekt"
   },
   "offlineWarning": {
     "message": "Denne mappe er offline.\\Kun de meddelelser der er gemt lokalt vil blive eksporteret. Vil du fortsætte?",
@@ -930,11 +987,17 @@
   "save": {
     "message": "Gem"
   },
+  "Save.tooltip": {
+    "message": "Gem"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Gem vedhæftede filer i samme mappe som meddelelser"
   },
   "savedirs": {
     "message": "Eksporter mapper"
+  },
+  "SaveFailed.error": {
+    "message": "Gemning mislykkedes: "
   },
   "sdAll": {
     "message": "Alle"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Start import"
   },
+  "string.type": {
+    "message": "snor"
+  },
   "strip_eml_CR.label": {
     "message": "Fjern CR fra linjeafslutninger for eml-meddelelseseksport"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG - Profilimport"
   },
+  "Toggle.tooltip": {
+    "message": "Skift"
+  },
+  "ToggleFailed.error": {
+    "message": "Skift mislykkedes: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Sikkerhedskopier"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "Antal eksporterede meddelelser i alt"
   },
+  "Type.header": {
+    "message": "Type"
+  },
   "useExtFilenameFormat": {
     "message": "Brug udvidet format"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "Filtrer UTF-16-tegn (symboler og emojis)"
+  },
+  "Value.header": {
+    "message": "Værdi"
   },
   "viewDbgConsole.msg": {
     "message": "  Fejl. Se fejlkonsolkonsollen (Control+Skift+J)"

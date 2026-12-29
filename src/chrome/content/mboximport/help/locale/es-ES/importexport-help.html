@@ -20,28 +20,34 @@
     </table>
     <h3 id="release_notes" style="padding-left: 4px">Notas de la versión:</h3>
     <p>
-      <b>Aviso de desuso:</b><br /><br />
+      <b>Aviso de descontinuación:</b><br />
       Dejaré de utilizar las funciones antiguas de exportación de mensajes a partir de la versión 15.0.3. Por
       favor, utilicen las nuevas funciones (v15) e informen de cualquier problema que surja para que esta
       eliminación no les afecte.<br /><br />
-      - Corrección: La migración de opciones desde el formato de nombre de archivo predeterminado (no
-      desplegable ni extendido) producía archivos undefined.xyz.<br />
-      - Corrección: Las exportaciones EML no se codifican a UTF-8, lo que produce caracteres no ASCII
-      ilegibles.<br />
-      - Corrección: Se agregó una tabla de archivos adjuntos para las exportaciones de mensajes HTML y de
-      texto plano únicamente.<br />
-      - Restaurar el formato de fecha del encabezado a 30/11/2026 11:20:30. Se hará configurable más
-      adelante.<br />
-      - Agregar el campo reply-to a los encabezados si está presente.<br />
-      - Cambiar la lógica del remitente y el destinatario en los nombres de archivo:<br />
-      Utilice la dirección de correo electrónico si no hay nombre.<br />
-      - Se agregó el token de nombre de archivo <span class="notranslate">${smart_email}</span><br />
-      - Se corrigió la configuración regional de fr para los encabezados To y From.<br />
-      - Se corrigió el título para las exportaciones HTML.<br />
+      Nota: Esta versión requiere reiniciar Thunderbird.<br /><br />
+      <b>Novedad: Copias de seguridad automáticas y programadas:</b><br />
+      Realizar copias de seguridad sin interacción del usuario.<br />
+      Recordatorio al iniciar si la copia de seguridad está vencida.<br />
+      Utilice &#39;backup&#39; en las opciones de registro para el rastreo.<br />
+      Nota: Se eliminó la copia de seguridad al salir. No es posible en la nueva arquitectura de
+      Thunderbird.<br /><br />
+      - Solucionado: Exportación desde el panel de mensajes, mensajes en pestaña o ventana<br />
+      - Solucionado: Mostrar enlaces [Sin asunto] en el índice<br />
+      - Mejorado: La columna de asunto en el índice ahora utiliza el nombre completo del asunto.<br />
+      - Corregido: Gestionar remitentes sin dominio, por ejemplo &lt;MailDaemon&gt;<br />
+      - Se agregó el editor de opciones (almacenamiento) de @jobisoft con tema oscuro y localización.<br />
+      - Nuevo: Se agregó la opción de formato de fecha para el encabezado del mensaje.<br />
+      - Migrar las preferencias heredadas al almacenamiento local.<br />
+      - Solucionado: Eliminar la actualización de expStatusWin que causaba un error en<br />
+      Compositores de mosaicos de Linux<br />
+      - Corregido: Guardar archivos adjuntos cuando el mensaje tiene un cuerpo de longitud cero.<br />
+      - Solucionado: El índice utilizaba un separador de ruta incorrecto en Darwin macOS.<br />
+      - Corregido: Faltaba la hora en el formato de fecha del índice<br />
+      - Actualizado: ScriptLoad con URL de recurso<br /><br />
+      - Actualización de localización de @Joergen<br />
       - Actualización de configuración regional en francés @DenB10<br />
-      - Actualización de configuración regional sv-SE @NickWick13<br />
-      - Actualización de etiquetas en inglés estadounidense @wesinator<br />
-      - Se corrigió el colaborador erróneo, de @Reyard a @Rayerd<br />
+      - Actualización completa de la configuración regional @topoldo<br />
+      - Actualización de configuración regional de ja @kiki-ja<br />
     </p>
     <p>
       <b>Notas, características y cambios de la versión 15. Lea atentamente.</b><br /><br />
@@ -54,9 +60,9 @@
       - HTML y archivos adjuntos<br />
       - PDF y archivos adjuntos<br />
       - Texto plano y archivos adjuntos<br /><br />
-      Además de la nueva exportación a PDF con archivos adjuntos, también se incluye una nueva ventana de
-      estado de exportación y una nueva alternativa de notificación del sistema operativo. A continuación, se
-      presenta una lista de las funciones:<br /><br />
+      Además de la nueva función de exportación a PDF con archivos adjuntos, también se incluye una nueva
+      ventana de estado de exportación y una nueva alternativa de notificación del sistema operativo. A
+      continuación, se presenta una lista de las funciones:<br /><br />
       <b>Exportación a PDF con archivos adjuntos</b><br /><br />
       Esta es una opción muy solicitada. Existe una limitación importante en comparación con la exportación a
       HTML: la tabla de archivos adjuntos no tiene enlaces clicables. Hasta ahora, no ha sido posible generar
@@ -68,7 +74,7 @@
       encabezados.<br /><br />
       <b>Estructuras de exportación</b><br /><br />
       - Todos los archivos adjuntos en un único directorio<br />
-      Si utiliza una palabra clave estática como &quot;Adjuntos&quot;, todos los archivos adjuntos se
+      Si utiliza una palabra clave estática como &quot;Archivos adjuntos&quot;, todos los archivos adjuntos se
       guardarán en ese directorio. Anteriormente, esto habría generado carpetas como Archivos adjuntos,
       Archivos adjuntos-1, Archivos adjuntos-2, etc.<br /><br />
       - Los archivos adjuntos se guardan en el mismo directorio que los mensajes.<br />
@@ -540,7 +546,7 @@
         </tr>
         <tr>
           <td class="notranslate submenu1">__MSG_toolsCtxMenu_Exp_ProfileMailOnly_Id.title__</td>
-          <td>Guardar todos los correos del perfil actual</td>
+          <td>Guardar todos los correos electrónicos del perfil actual.</td>
         </tr>
         <tr>
           <td class="notranslate">__MSG_toolsCtxMenu_Imp_Profile_Id.title__</td>
@@ -567,7 +573,7 @@
       personalizado &quot;Fecha (personalizado)&quot; están disponibles en los menús desplegables de nombres
       de archivo. La fecha personalizada también se puede usar con el token ${date_custom} utilizado en los
       nombres de archivo personalizados extendidos. El formato de fecha original (predeterminado) es:<br />
-      AAAA MM DD HH mm: 202011060808<br /><br />
+      AAAAMMDDHHmm: 202011060808<br /><br />
       El formato de fecha personalizado utiliza secuencias de % que coinciden con la funcionalidad de
       <code>strftime()</code> de Unix. Se basa en una versión de JavaScript de
       <a class="link1" href="http://man7.org/linux/man-pages/man3/strftime.3.html"><code>strftime()</code></a>
@@ -644,7 +650,7 @@
         <tr>
           <td><code class="code1">%I</code></td>
           <td>
-            Hora como número decimal usando un reloj de 12 horas (rango de 01 a 12). Véase también
+            Hora como número decimal usando un reloj de 12 horas (rango de 01 a 12). Ver también
             <code class="code1">%l</code> .
           </td>
         </tr>
@@ -943,11 +949,11 @@
       Ejemplos de entradas de teclas de acceso rápido (matriz de objetos JSON)<br /><br />
       <code class="notranslate">id</code> - el índice de la clave (1-10)<br />
       <code class="notranslate">key</code> - la clave (un solo carácter)<br />
-      <code class="notranslate">keycode</code> : el código de tecla de definición &#39;VK_*&#39;<br />
+      <code class="notranslate">keycode</code> : el código de tecla definido &#39;VK_*&#39;<br />
       Se puede incluir tanto la llave como el código de acceso, pero no ambos.<br />
       <code class="notranslate">modifiers</code> : lista de modificadores de teclas separados por espacios
       (&#39;control&#39;, &#39;shift&#39;, &#39;alt&#39;, &#39;aceleración&#39;)<br />
-      <code class="notranslate">oncommand</code> - una cadena de comandos directa<br />
+      <code class="notranslate">oncommand</code> : una cadena de comandos directa<br />
       <code class="notranslate">contexts</code> : el contexto de la ventana donde la tecla está activa<br />
       <code class="notranslate">&#39;all&#39;</code> - todas las ventanas de mensajería, redacción y
       búsqueda<br />

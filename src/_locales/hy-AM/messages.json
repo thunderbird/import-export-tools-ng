@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "Ելքի պահուստավորում"
   },
+  "backupOverdue.label": {
+    "message": "Պահուստավորումը ժամկետանց է։\n\nՑանկանո՞ւմ եք հիմա կատարել պահուստավորում, թե՞ սպասել մինչև նշանակված ժամանակը։\n\nՀաջորդ պահուստավորումը՝ "
+  },
   "backupSettings": {
     "message": "Պահուստացման կարգավորումներ"
   },
+  "backupStartingIn.label": {
+    "message": "Պահուստավորումը կսկսվի 15 վայրկյանից…"
+  },
   "backupTab": {
     "message": "Պահուստի պլանավորում"
+  },
+  "backupTime.label": {
+    "message": "Պահուստավորման ժամանակը"
   },
   "backupType": {
     "message": "Պահուստի բով-ը"
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Հնարավոր չէ ներմուծել այս թղթապանակ (imap կամ newsgroup կամ վիրտուալ տեսակի է)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "բուլյան"
   },
   "browse": {
     "message": "Դիտարկիչ"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Օգնություն"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Ընտրանքների խմբագրիչ"
+  },
   "ctxMenu_Options.title": {
     "message": "Ընտրանքներ"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG` Պահուստացնել"
+  },
+  "Edit.tooltip": {
+    "message": "Խմբագրել"
+  },
+  "editInfo": {
+    "message": "Սեղմեք ✎՝ արժեքները խմբագրելու համար: Սեղմեք ✓՝ պահպանելու կամ ESC՝ չեղարկելու համար: Բուլյան արժեքները կարող են փոխարկվել:"
   },
   "emailFiles": {
     "message": "Էլ. նամակների ֆայլեր",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "Ընտրեք ներմուծվող նամակները",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Ֆիլտրի ստեղներ"
   },
   "Folder.label": {
     "message": "Պանակ"
@@ -500,6 +524,9 @@
     "message": "Այս ձևաչափը օգտագործելիս հնարավոր չէ ներմուծել արտածած հաղորդագրությունները։\nՇարունակե՞լ։\n",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "Վերնագրի ամսաթվի ձևաչափը"
+  },
   "importDone": {
     "message": "Ներմուծումն ավարտված է",
     "src": "mboximport"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "Ինդեքս"
+  },
+  "Key.header": {
+    "message": "Բանալի"
   },
   "labelmenuMI": {
     "message": "Ներմուծել/Արտածել"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "Միայն ֆայլերը, որոնք փոփոխվել են վերջին պահուստացումից հետո"
   },
+  "NoAuthor.msg": {
+    "message": "Հեղինակ չկա"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Հեղինակի էլ․ հասցե չկա"
+  },
   "noBackup": {
     "message": "Հնարավոր չէ պահուստացնել. ստուգեք ճ-ը և թղթապանակի լիազորությունները",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Վերծանում չկա"
   },
   "noEML": {
     "message": "Չի գտնվել eml ֆայլ այս թղթապանակում",
@@ -842,9 +881,18 @@
     "message": "Թղթապանակում չկա պրոֆիլ",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Ստացող չկա"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Ստացողի էլ․ հասցե չկա"
+  },
   "noRemoteExport": {
     "message": "Հնարավոր չէ արտածել հեռադիր թղթապանակը, քանզի այն առցանց չէ:",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Թեմա չկա"
   },
   "nosubjectmsg": {
     "message": "առանց_վերնագրի",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Ընտրված հաղորդագրությունների արտահանման համար կարգավիճակի պատուհանի փոխարեն օգտագործել ծանուցումներ"
   },
+  "notNumber.error": {
+    "message": "Արժեքը թիվ չէ"
+  },
   "noWarning": {
     "message": "Այլևս չցուցադրել",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "Հնարավոր չէ արտածել. չկա գրելու իրավունք այդ թղթապանակում",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "համարը"
+  },
   "numEML": {
     "message": "Eml ֆայլերը ներմուծվել են.",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "Պահպանման պահուստների քանակը."
+  },
+  "object.type": {
+    "message": "առարկա"
   },
   "offlineWarning": {
     "message": "Այս թղթապանակը անցանց է:\nԿարտածվեն միայն պահպանված տեղային նամակները: Շարունակե՞լ:",
@@ -930,11 +987,17 @@
   "save": {
     "message": "Պահպանել"
   },
+  "Save.tooltip": {
+    "message": "Պահպանել"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Պահպանեք կցորդները նույն գրացուցակում հաղորդագրությունների հետ"
   },
   "savedirs": {
     "message": "Արտածել թղթապանակները"
+  },
+  "SaveFailed.error": {
+    "message": "Պահպանումը ձախողվեց՝ "
   },
   "sdAll": {
     "message": "Բոլորը"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Ներմուծել"
   },
+  "string.type": {
+    "message": "լար"
+  },
   "strip_eml_CR.label": {
     "message": "Հեռացրեք CR-ը տողերի վերջավորություններից eml հաղորդագրությունների արտահանման համար"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG՝ պրոֆիլի ներմուծում"
   },
+  "Toggle.tooltip": {
+    "message": "Անջատել/անջատել"
+  },
+  "ToggleFailed.error": {
+    "message": "Անջատիչը ձախողվեց՝ "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Կրկնօրինակում"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "Արտահանված հաղորդագրությունների ընդհանուր թիվը"
   },
+  "Type.header": {
+    "message": "Տեսակ"
+  },
   "useExtFilenameFormat": {
     "message": "Օգտագործեք երկարացված ձևաչափը"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "Զտել UTF-16 նիշերը (նշաններ և էմոջիներ)"
+  },
+  "Value.header": {
+    "message": "Արժեք"
   },
   "viewDbgConsole.msg": {
     "message": "  Սխալներ. Դիտեք վրիպազերծման վահանակը (Control-Shift-J)"

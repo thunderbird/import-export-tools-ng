@@ -20,8 +20,10 @@ const translate = new Translate({ projectId, key });
 */
 
 var translationArray = [
-	{ key: "SeeReleaseNotes.label", text: "See release notes"},
+	{ key: "notNumber.error", text: "Value is not a number"},
+	
 
+	
 
 ];
 
@@ -545,7 +547,7 @@ localeFolders = ['en-US', 'de', 'ca', 'cs', 'da', 'el', 'es-ES', 'fr', 'gl', 'hu
 	'nl', 'pl', 'pt-PT', 'ru', 'sk', 'sl', 'sv-SE', 'zh-CN'];
 
 // unmanaged help locales
-localeFolders = ['en-US', 'ca', 'cs', 'el', 'es-ES', 'gl-ES', 'hu-HU', 'hy-AM', 'it', 'ko-KR',
+localeFolders = ['en-US', 'ca', 'cs', 'el', 'es-ES', 'gl-ES', 'hu-HU', 'hy-AM', 'ko-KR',
 	'nl', 'pl', 'pt-PT', 'ru', 'sk-SK', 'sl-SI', 'sv-SE', 'zh-CN'];
 
 //localeFolders = ["it"]

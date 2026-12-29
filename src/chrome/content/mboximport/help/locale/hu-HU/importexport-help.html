@@ -20,25 +20,35 @@
     </table>
     <h3 id="release_notes" style="padding-left: 4px">Kiadási megjegyzések:</h3>
     <p>
-      <b>Elavulási közlemény:</b><br /><br />
+      <b>Elavulási közlemény:</b><br />
       A 15.0.3-as verziótól kezdődően megszüntetem a korábbi exportüzenet-funkciókat. Kérjük, használd az új
       (15-ös verzió) funkciókat, és jelentsd be a velük kapcsolatos problémákat, hogy a megszüntetés ne
       érintsen téged.<br /><br />
-      - Javítás: Az alapértelmezett (nem legördülő vagy kiterjesztett) fájlnévformátumról történő migráció
-      során a fájlok nem definiáltak.xyz-ként jelennek meg.<br />
-      - Javítás: Az EML export nem UTF-8 kódolású, így a nem ASCII karakterek hibásak lettek.<br />
-      - Javítás: Mellékletek táblázat hozzáadva a csak HTML és sima szöveges üzenetek exportálásához<br />
-      - Fejléc dátumformátumának visszaállítása 2026.11.30. 11:20:30-ra Később konfigurálhatóvá válik<br />
-      - Válasz mező hozzáadása a fejlécekhez, ha van ilyen<br />
-      - A feladó és a címzett logikájának módosítása a fájlnevekben:<br />
-      Használja az e-mail címet, ha a név nem szerepel<br />
-      - Hozzáadott <span class="notranslate">${smart_email}</span> fájlnév token<br />
-      - Javítva a Címzett és Feladó fejlécek fr területi beállítása<br />
-      - Javított cím a HTML exportokhoz<br />
+      Megjegyzés: Ehhez a verzióhoz a Thunderbird újraindítása szükséges.<br /><br />
+      <b>Új: Automatikus, ütemezett biztonsági mentések:</b><br />
+      Biztonsági mentések futtatása felhasználói beavatkozás nélkül<br />
+      Emlékeztető indításkor, ha a biztonsági mentés határideje lejárt<br />
+      Használja a „biztonsági mentés” opciót a naplózási beállításokban a nyomkövetéshez<br />
+      Megjegyzés: A kilépéskor végrehajtandó biztonsági mentés eltávolítva. Az új Thunderbird architektúrában
+      nem lehetséges.<br /><br />
+      - Javítva: Exportálás az üzenetpanelről, üzenetek lapon vagy ablakban<br />
+      - Javítva: [Nincs tárgy] linkek megjelenítése az indexben<br />
+      - Javítva: A tárgy oszlopban a tárgy teljes neve szerepel az indexben.<br />
+      - Javítva: Tartomány nélküli feladók kezelése, például &lt;MailDaemon&gt;<br />
+      - Hozzáadott Beállítások (Tárhely) Szerkesztő a @jobisoft-tól, hozzáadott sötét témával és
+      lokalizációval<br />
+      - Új: Hozzáadott üzenetfejléc dátumformátum opció<br />
+      - Régi beállítások migrálása helyi tárolóba<br />
+      - Javítva: Az expStatusWin frissítés eltávolítása hibát okozott a következőn:<br />
+      Linux csempézési kompozitorok<br />
+      - Javítva: Mellékletek mentése, ha az üzenet törzse nulla<br />
+      - Javítva: Az index rossz elérési út elválasztót használt Darwin macOS rendszeren<br />
+      - Javítva: Az index dátumformátumából hiányzott az óra<br />
+      - Frissítve: ScriptLoad erőforrás URL-lel<br /><br />
+      - a helyi frissítés @Joergen<br />
       - fr területi frissítés @DenB10<br />
-      - sv-SE területi beállítás frissítés @NickWick13<br />
-      - címkefrissítés en-US nyelven @wesinator<br />
-      - Javítva a hibás közreműködő @Reyard-tól @Rayerd-ig<br />
+      - teljes IT területi frissítés @topoldo<br />
+      - ja területi frissítés @kiki-ja<br />
     </p>
     <p>
       <b>v15 Megjegyzések, funkciók és változások. Kérjük, figyelmesen olvassa el.</b><br /><br />
@@ -50,8 +60,8 @@
       - HTML és mellékletek<br />
       - PDF és mellékletek<br />
       - Sima szöveg és mellékletek<br /><br />
-      Az új PDF-fájlok mellékletekkel történő exportálása mellett új exportálási állapotablak és új operációs
-      rendszer értesítési alternatíva is elérhető. A funkciók listája a következő:<br /><br />
+      Az új PDF-fájlok mellékletekkel történő exportálása mellett új exportálási állapotablak, valamint új
+      operációs rendszer értesítési alternatíva is elérhető. A funkciók listája a következő:<br /><br />
       <b>PDF exportálás mellékletekkel</b><br /><br />
       Ez egy régóta kért lehetőség. Van egy fontos korlátozása a HTML exporttal szemben. A mellékletek
       táblázatában nincsenek kattintható hivatkozások. Eddig nem volt lehetséges relatív hivatkozásokat
@@ -240,7 +250,7 @@
         </tr>
         <tr>
           <td class="notranslate submenu1">__MSG_folderCtxMenu_Exp_PDFFormat_Id.title__</td>
-          <td>Exportálja a mappaüzeneteket PDF formátumú fájlokként</td>
+          <td>A mappaüzenetek exportálása PDF formátumú fájlokként</td>
         </tr>
         <tr>
           <td class="notranslate submenu1">__MSG_folderCtxMenu_Exp_PlainTextFormat_Id.title__</td>
@@ -258,8 +268,7 @@
             __MSG_folderCtxMenu_Exp_PlainTextFormatSaveAttsCreateIndex_Id.title__
           </td>
           <td>
-            Exportálja a mappaüzeneteket egyszerű szöveges formátumú fájlokként, beleértve a mellékleteket
-            is.<br />
+            Exportálja a mappaüzeneteket egyszerű szöveges formátumú fájlokként, a mellékletekkel együtt.<br />
             Ez egy HTML indexfájlt is létrehoz, amely felsorolja az egyes üzeneteket.
           </td>
         </tr>
@@ -295,11 +304,11 @@
         </tr>
         <tr>
           <td class="notranslate submenu1">__MSG_folderCtxMenu_Exp_IndexHTML_Id.title__</td>
-          <td>HTML indexfájlt hoz létre az üzenetek mappából (üzenetek exportálása nélkül)</td>
+          <td>Létrehoz egy HTML indexfájlt az üzenetek mappából (nincs üzenetexportálás)</td>
         </tr>
         <tr>
           <td class="notranslate submenu1">__MSG_folderCtxMenu_Exp_IndexCSV_Id.title__</td>
-          <td>CSV indexfájlt hoz létre az üzenetek mappájából (üzenetek exportálása nélkül)</td>
+          <td>Létrehoz egy CSV indexfájlt az üzenetek mappájáról (nincs üzenetexportálás)</td>
         </tr>
         <tr>
           <td class="notranslate">__MSG_folderCtxMenu_Exp_SearchExport_Id.title__</td>
@@ -351,7 +360,7 @@
         </tr>
         <tr>
           <td class="notranslate">__MSG_folderCtxMenu_CopyFolderPath_Id.title__</td>
-          <td>A kiválasztott mappa operációs rendszer elérési útjának másolása</td>
+          <td>Másolja a kiválasztott mappa operációs rendszer elérési útját</td>
         </tr>
         <tr>
           <td class="notranslate">__MSG_folderCtxMenu_OpenFolderDir_Id.title__</td>
@@ -547,7 +556,7 @@
       elérhető a fájlnév legördülő menüiben. Az egyéni dátum a kibővített egyéni fájlnevekben használt
       ${date_custom} tokennel is használható. Az eredeti (alapértelmezett) dátumformátum:<br />
       ÉÉÉÉHHNNÓÓpp: 202011060808<br /><br />
-      Az egyéni dátumformátum a <code>strftime()</code> Unix-szerű funkcionalitásával megegyező % sorozatokat
+      Az egyéni dátumformátum az <code>strftime()</code> Unix-szerű funkcionalitásával megegyező % sorozatokat
       használ.
       <a class="link1" href="http://man7.org/linux/man-pages/man3/strftime.3.html"><code>strftime()</code></a>
       függvény JavaScript portján alapul, amely egy dátum és idő formázására szolgáló függvény.<br />
@@ -679,8 +688,7 @@
         <tr>
           <td><code class="code1">%u</code></td>
           <td>
-            A hét napja decimális törtben (1-től 7-ig terjedő tartomány), a hétfő az 1. Lásd még
-            <code class="code1">%w</code> .
+            A hét napja decimális törtben (1-től 7-ig), a hétfő az 1. Lásd még <code class="code1">%w</code> .
           </td>
         </tr>
         <tr>
@@ -740,7 +748,7 @@
       <li><code class="code1">%k</code> - szóköz nem kerül hozzáadásra</li>
       <li>
         <code class="code1">%n</code> - mint <code class="code1">%m</code> , de nincs kezdő nulla (sortöréshez
-        használj <code class="code1">\n</code> karaktert)
+        <code class="code1">\n</code> karaktert használ)
       </li>
       <li><code class="code1">%O</code> - nincs megvalósítva</li>
       <li>
@@ -817,7 +825,7 @@
       </tr>
       <tr>
         <td class="notranslate"><code>${suffix}</code></td>
-        <td>Az utótag szöveges opció értéke.</td>
+        <td>Az utótag szöveges beállítási értéke.</td>
       </tr>
       <tr>
         <td class="notranslate"><code>${date}</code></td>
@@ -882,8 +890,8 @@
     <br />
     <h2>Új és kísérleti beállítások (opciók)</h2>
     <p>
-      Számos új funkció és beállítási lehetőség érhető el, amelyek még nem konfigurálhatók a beállítások
-      párbeszédpanelen. Amint ezek a funkciók stabilizálódnak, bekerülnek a felhasználói felületre.<br />
+      Számos új funkció és beállítási lehetőség van, amelyek még nem konfigurálhatók a beállítások
+      párbeszédpanelen. Amint ezek a funkciók stabilizálódnak, hozzáadódnak a felhasználói felülethez.<br />
       Használatukhoz a Konfigurációszerkesztőben kell beállítani őket. A szerkesztő eléréséhez használd az
       Eszközök/Beállítások menüt, majd válaszd a Speciális részt, és alul találod a „Konfigurációszerkesztő”
       gombot. Ha a keresősávba beírod az „importexporttoolsng” kifejezést, megtalálod az összes
@@ -930,7 +938,7 @@
       <code class="notranslate">modifiers</code> - a legfontosabb módosítók, szóközzel elválasztott lista
       (&#39;control&#39;, &#39;shift&#39;, &#39;alt&#39;, &#39;accel&#39;)<br />
       <code class="notranslate">oncommand</code> - egy közvetlen parancs karakterlánc<br />
-      <code class="notranslate">contexts</code> – az ablakkontextus, ahol a kulcs aktív<br />
+      <code class="notranslate">contexts</code> – az ablak kontextusa, ahol a kulcs aktív<br />
       <code class="notranslate">&#39;all&#39;</code> – az összes ablak a Messenger, levélírás és keresés
       alatt<br />
       <code class="notranslate">&#39;messenger&#39;</code> – a fő üzenetküldő ablak és annak leszármazottai<br />

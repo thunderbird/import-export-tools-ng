@@ -20,27 +20,34 @@
     </table>
     <h3 id="release_notes" style="padding-left: 4px">Notas de lançamento:</h3>
     <p>
-      <b>Aviso de descontinuação:</b><br /><br />
+      <b>Aviso de descontinuação:</b><br />
       A partir da versão 15.0.3, as funções legadas de exportação de mensagens serão descontinuadas. Por
       favor, utilize e reporte quaisquer problemas com as novas funções (v15) para que a descontinuação não o
       afete.<br /><br />
-      - Correção: Migração de opções do formato de nome de arquivo padrão (não suspenso ou estendido) que
-      gerava arquivos undefined.xyz<br />
-      - Correção: Exportações EML não codificam para UTF-8, produzindo caracteres não ASCII ilegíveis.<br />
-      - Correção: Adicionada tabela de anexos para exportações de mensagens somente em HTML e texto
-      simples.<br />
-      - Restaurar o formato de data do cabeçalho para 30/11/2026 11:20:30. Será configurável
-      posteriormente.<br />
-      - Adicionar o campo &quot;Responder para&quot; aos cabeçalhos, se presente.<br />
-      - Alterar a lógica do remetente e do destinatário nos nomes dos arquivos:<br />
-      Use o endereço de e-mail caso o nome não esteja presente.<br />
-      - Adicionado o token de nome de arquivo <span class="notranslate">${smart_email}</span><br />
-      - Correção da localização &quot;fr&quot; para os cabeçalhos &quot;De&quot; e &quot;Para&quot;<br />
-      - Título fixo para exportações em HTML<br />
+      Observação: esta versão requer a reinicialização do Thunderbird.<br /><br />
+      <b>Novidade: backups automáticos e agendados:</b><br />
+      Execute backups sem interação do usuário.<br />
+      Lembrete na inicialização caso o backup esteja atrasado.<br />
+      Use &#39;backup&#39; nas opções de registro para rastreamento.<br />
+      Nota: O backup ao sair foi removido. Não é possível na nova arquitetura do Thunderbird.<br /><br />
+      - Corrigido: Exportação a partir do painel de mensagens, mensagens em aba ou janela.<br />
+      - Corrigido: Exibição de links [Sem Assunto] no índice<br />
+      - Melhoria: A coluna de assunto no índice agora utiliza o nome completo do assunto.<br />
+      - Corrigido: Lidar com remetentes sem domínio, por exemplo &lt;MailDaemon&gt;<br />
+      - Adicionado Editor de Opções (Armazenamento) por @jobisoft com tema escuro e localização
+      adicionados.<br />
+      - Novo: Adicionada opção de formato de data no cabeçalho da mensagem<br />
+      - Migrar preferências legadas para o armazenamento local<br />
+      - Corrigido: Remoção da atualização expStatusWin que causava erro em<br />
+      Compositores de mosaico do Linux<br />
+      - Corrigido: Salvar anexos quando a mensagem tiver comprimento zero.<br />
+      - Corrigido: O índice usava um separador de caminho incorreto no macOS Darwin.<br />
+      - Corrigido: Formato de data do índice sem hora<br />
+      - Atualizado: ScriptLoad com URL do recurso<br /><br />
+      - da atualização de localização @Joergen<br />
       - Atualização de localização fr @DenB10<br />
-      - Atualização de localização sv-SE @NickWick13<br />
-      - Atualização de rótulo em inglês (EUA) @wesinator<br />
-      - Corrigido o nome do colaborador incorreto de @Reyard para @Rayerd<br />
+      - Atualização completa de localização @topoldo<br />
+      - ja atualização de localização @kiki-ja<br />
     </p>
     <p>
       <b>Notas, recursos e alterações da versão 15. Leia atentamente.</b><br /><br />
@@ -78,7 +85,7 @@
       configuração típica seria definir o formato do nome do arquivo para o formato desejado, por exemplo,
       ${subject}, e também o formato do diretório para ${subject}. Isso criaria diretórios para cada mensagem,
       contendo tanto a mensagem quanto os anexos. É possível classificar os diretórios por data ou nome.<br /><br />
-      Para testar essa estrutura experimental, insira a palavra:<br />
+      Para testar esta estrutura experimental, insira a palavra:<br />
       <span class="notranslate">withatts</span><br />
       nas opções de registro na aba Diversos. (Proposta de @Rayerd)<br /><br />
       <b>Opções de registro</b><br /><br />
@@ -694,9 +701,9 @@
         <tr>
           <td><code class="code1">%V</code></td>
           <td>
-            O número da semana ISO 8601 do ano corrente é expresso em decimal (intervalo de 01 a 53), onde a
-            semana 1 é a primeira semana do novo ano que possui pelo menos 4 dias (ou seja, a primeira
-            quinta-feira).
+            O número da semana do ano corrente, segundo a norma ISO 8601, é expresso em decimal (intervalo de
+            01 a 53), onde a semana 1 é a primeira semana do novo ano que possui pelo menos 4 dias (ou seja, a
+            primeira quinta-feira).
           </td>
         </tr>
         <tr>

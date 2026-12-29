@@ -59,11 +59,20 @@
   "backupOnExit": {
     "message": "Резервное копирование при выходе"
   },
+  "backupOverdue.label": {
+    "message": "Резервное копирование просрочено.\n\nХотите выполнить резервное копирование сейчас или\nдождаться запланированного времени?\n\nСледующее резервное копирование: "
+  },
   "backupSettings": {
     "message": "Настройки резервного копирования"
   },
+  "backupStartingIn.label": {
+    "message": "Резервное копирование начнётся через 15 секунд…"
+  },
   "backupTab": {
     "message": "Планирование резервного копирования"
+  },
+  "backupTime.label": {
+    "message": "Время резервного копирования"
   },
   "backupType": {
     "message": "Состав резервной копии"
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "Невозможно импортировать в эту папку (тип IMAP, группы обсуждения или виртуальный)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "логический"
   },
   "browse": {
     "message": "Обзор"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Помощь"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Редактор параметров"
+  },
   "ctxMenu_Options.title": {
     "message": "Параметры"
   },
@@ -238,6 +253,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG — Резервное копирование"
+  },
+  "Edit.tooltip": {
+    "message": "Редактировать"
+  },
+  "editInfo": {
+    "message": "Нажмите ✎, чтобы изменить значения. Нажмите ✓, чтобы сохранить, или ESC, чтобы отменить. Логические значения можно переключать."
   },
   "emailFiles": {
     "message": "Файлы эл. почты",
@@ -346,6 +367,9 @@
   "filePickerImportMSG": {
     "message": "Выберите сообщение для импорта",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Фильтр ключей"
   },
   "Folder.label": {
     "message": "Папка"
@@ -500,6 +524,9 @@
     "message": "Если вы используете этот формат, будет невозможно импортировать экспортированные сообщения.\nВы уверены, что хотите продолжить?\n",
     "src": "mboximport"
   },
+  "HeaderDateFormat.label": {
+    "message": "Формат даты заголовка"
+  },
   "importDone": {
     "message": "Импорт выполнен",
     "src": "mboximport"
@@ -577,6 +604,9 @@
   },
   "key": {
     "message": "Индекс"
+  },
+  "Key.header": {
+    "message": "Ключ"
   },
   "labelmenuMI": {
     "message": "Импорт/Экспорт NG"
@@ -791,9 +821,18 @@
   "newFilesMode": {
     "message": "Только изменённые после прошлого резервного копирования файлы"
   },
+  "NoAuthor.msg": {
+    "message": "Автор отсутствует"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Адрес электронной почты автора отсутствует."
+  },
   "noBackup": {
     "message": "Невозможно выполнить резервное копирование: проверьте путь и права доступа целевой папки",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Без расшифровки"
   },
   "noEML": {
     "message": "В этом каталоге не найдено ни одного файла eml.",
@@ -842,9 +881,18 @@
     "message": "В этой папке нет корректного профиля",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Получателя нет."
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Нет адреса электронной почты получателя"
+  },
   "noRemoteExport": {
     "message": "Невозможно экспортировать эту удалённую папку, потому что она не подключена.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Нет темы"
   },
   "nosubjectmsg": {
     "message": "нет_объекта",
@@ -856,6 +904,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Используйте уведомления вместо окна состояния для экспорта выбранных сообщений."
   },
+  "notNumber.error": {
+    "message": "Ценность — это не число."
+  },
   "noWarning": {
     "message": "Больше не показывать это предупреждение",
     "src": "mboximport"
@@ -864,12 +915,18 @@
     "message": "Невозможно экспортировать: нет прав для записи в указанный каталог",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "число"
+  },
   "numEML": {
     "message": "Импортированные файлы eml:",
     "src": "mboximport"
   },
   "numRetainBackups.msg": {
     "message": "Количество сохраняемых резервных копий:"
+  },
+  "object.type": {
+    "message": "объект"
   },
   "offlineWarning": {
     "message": "Это автономная папка.\nБудут экспортированы только локально сохранённые сообщения. Вы хотите продолжить?",
@@ -930,11 +987,17 @@
   "save": {
     "message": "Сохранить"
   },
+  "Save.tooltip": {
+    "message": "Сохранять"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Сохраняйте вложения в той же папке, что и сообщения."
   },
   "savedirs": {
     "message": "Укажите каталоги для экспорта"
+  },
+  "SaveFailed.error": {
+    "message": "Сохранение не удалось: "
   },
   "sdAll": {
     "message": "Все"
@@ -1015,6 +1078,9 @@
   "start": {
     "message": "Начать импорт"
   },
+  "string.type": {
+    "message": "нить"
+  },
   "strip_eml_CR.label": {
     "message": "Удалите CR из концов строк для экспорта сообщений eml"
   },
@@ -1042,6 +1108,12 @@
   "title": {
     "message": "ImportExportTools NG — Импорт профиля"
   },
+  "Toggle.tooltip": {
+    "message": "Переключать"
+  },
+  "ToggleFailed.error": {
+    "message": "Переключение не удалось: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Резервное копирование"
   },
@@ -1066,6 +1138,9 @@
   "totalMessagesExported.label": {
     "message": "Всего экспортировано сообщений"
   },
+  "Type.header": {
+    "message": "Тип"
+  },
   "useExtFilenameFormat": {
     "message": "Использовать расширенный формат"
   },
@@ -1074,6 +1149,9 @@
   },
   "utf16Filter": {
     "message": "Фильтрация символов UTF-16 (символы и смайлы)"
+  },
+  "Value.header": {
+    "message": "Ценить"
   },
   "viewDbgConsole.msg": {
     "message": "  Ошибки. Просмотр консоли отладки (Control-Shift-J)"

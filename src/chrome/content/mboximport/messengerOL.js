@@ -30,14 +30,18 @@ window.ietngAddon.ietngExtension = ExtensionParent.GlobalManager.getExtension(AD
 // Load notifyTools into a custom namespace, to prevent clashes with other add-ons.
 
 //Services.scriptloader.loadSubScript(window.ietngAddon.ietngExtension.rootURI.resolve("chrome/content/mboximport/modules/notifyTools.js"), window.ietngAddon, "UTF-8");
-Services.scriptloader.loadSubScript("chrome://mboximport/content/mboximport/modules/notifyTools.js", window.ietngAddon, "UTF-8");
+Services.scriptloader.loadSubScript("resource://ietng/chrome/content/mboximport/modules/notifyTools.js", window.ietngAddon, "UTF-8");
 
 window.ietngAddon.extension = WL.extension;
 
 Services.scriptloader.loadSubScript("chrome://mboximport/content/mboximport/expMenuDispatcher.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://mboximport/content/mboximport/wextAPICmds.js", window, "UTF-8");
 
-function onLoad() {
+var { IETStoragePrefs } = ChromeUtils.importESModule("chrome://mboximport/content/mboximport/modules/IETStoragePrefs.mjs?"
+	+ window.ietngAddon.extension.manifest.version + window.ietngAddon.dateForDebugging);
+
+
+async function onLoad() {
 	//console.debug('messenger OL');
 
 	WL.injectElements(`
@@ -74,52 +78,15 @@ function onLoad() {
 	window.ietng = {};
 	window.ietng.extension = WL.extension;
 
-	window.ietng.OpenBackupDialog = function (mode = "auto") {
-		Services.console.logStringMessage("IETNG: Start backup check");
-		let last = Services.prefs.getIntPref("extensions.importexporttoolsng.autobackup.last");
+	
+	window.ietng.OpenBackupDialog = async function (mode = "auto") {
+		
+		let last = await IETStoragePrefs.getIntPref("extensions.importexporttoolsng.autobackup.last");
 		let now = new Date();
-
-		// Abort in automode, if not yet due.
-		if (mode == "auto") {
-			let frequency = Services.prefs.getIntPref("extensions.importexporttoolsng.autobackup.frequency");
-			if (frequency === 0)
-				return;
-
-			if (frequency === 99)
-				frequency = 0.001;
-
-			let time = now.getTime() / 1000;
-			let days = 24 * 60 * 60 * frequency;
-
-			if ((time - last) < (days - (60 * 5))) {
-				return;
-			}
-		}
 
 		window.openDialog("chrome://mboximport/content/mboximport/autobackup.xhtml", "", "chrome,centerscreen,modal", last, now, mode);
 		return { status: "ok" };
 	}
-
-
-	let ctxMenu =
-		`<menupopup>
-			<menu  label="__MSG_buttonMenu_Exp_Profile_Id.title__" >
-			<menupopup>
-			<menuitem  label="__MSG_buttonMenu_Exp_ProfileFull_Id.title__" oncommand="IETexport_all({profileExportType: 'full'})" />
-			<menuitem  label="__MSG_buttonMenu_Exp_ProfileMailOnly_Id.title__" oncommand="IETexport_all({profileExportType: 'mailOnly'})" />
-			</menupopup>
-			</menu>
-			<menuitem  label="__MSG_buttonMenu_Imp_Profile_Id.title__" oncommand="openProfileImportWizard()" />
-			<menuitem  label="__MSG_buttonMenu_Backup_Id.title__" oncommand="window.ietng.OpenBackupDialog('manual')" />
-			<menuseparator />
-			<menuitem  label="__MSG_buttonMenu_Options.title__" oncommand="openIEToptions()"/>
-			<menuitem  label="__MSG_buttonMenu_Help.title__" oncommand="openHelp(null)"/>
-		</menupopup>`;
-
-	let dtdFiles = [];
-
-	addTBbuttonMainFuncOrCtxMenu(ADDON_ID, "unified-toolbar-button", null, ctxMenu, [dtdFiles]);
-
 
 	function addTBbuttonMainFuncOrCtxMenu(addOnId, toolbarClass, mainButtFunc, buttCtxMenu, ctxMenuDTDs) {
 		// width of ucarret dropdown area in px
@@ -236,7 +203,6 @@ function onLoad() {
 
 function onUnload() {
 	window.removeHotKeysObserver();
-	window.ietng.OpenBackupDialog();
 	window.ietngAddon.notifyTools.removeAllListeners();
 	delete window.ietngAddon;
 }

@@ -59,17 +59,26 @@
   "backupOnExit": {
     "message": "Còpia de seguretat a la sortida"
   },
+  "backupOverdue.label": {
+    "message": "S&#39;ha endarrerit una còpia de seguretat.\n\nVoleu fer una còpia de seguretat ara o\nesperar fins a l&#39;hora programada?\n\nPròxima còpia de seguretat: "
+  },
   "backupSettings": {
     "message": "Paràmetres de la còpia de seguretat"
   },
+  "backupStartingIn.label": {
+    "message": "La còpia de seguretat començarà en 15 segons…"
+  },
   "backupTab": {
     "message": "Còpia de seguretat programada"
+  },
+  "backupTime.label": {
+    "message": "Temps de còpia de seguretat"
   },
   "backupType": {
     "message": "Fes còpia de seguretat de contingut"
   },
   "backupWarning": {
-    "message": "Durant aquest operació, el programa podria deixar de respondre per alguns minuts.\\\nVoleu continuar?\\\n",
+    "message": "Durant aquest operació, el programa podria deixar de respondre per alguns minuts.\nVoleu continuar?\n",
     "src": "mboximport"
   },
   "badfolder": {
@@ -79,6 +88,9 @@
   "badfolder2": {
     "message": "No és possible importar a aquesta carpeta (és del tipus imap, grup de notícies o virtual)",
     "src": "mboximport"
+  },
+  "boolean.type": {
+    "message": "booleà"
   },
   "browse": {
     "message": "Browser"
@@ -164,6 +176,9 @@
   "ctxMenu_Help.title": {
     "message": "Ajuda"
   },
+  "ctxMenu_Options_Editor.title": {
+    "message": "Editor d&#39;opcions"
+  },
   "ctxMenu_Options.title": {
     "message": "Opcions"
   },
@@ -239,6 +254,12 @@
   },
   "dialog.title": {
     "message": "ImportExportTools NG - Còpia de seguretat"
+  },
+  "Edit.tooltip": {
+    "message": "Edita"
+  },
+  "editInfo": {
+    "message": "Feu clic a ✎ per editar els valors. Premeu ✓ per desar o ESC per cancel·lar. Els valors booleans es poden alternar."
   },
   "emailFiles": {
     "message": "Fitxers de correu",
@@ -347,6 +368,9 @@
   "filePickerImportMSG": {
     "message": "Seleccioneu els missatges que voleu importar",
     "src": "mboximport"
+  },
+  "FilterKeys.placeholder": {
+    "message": "Claus de filtre"
   },
   "Folder.label": {
     "message": "Carpeta"
@@ -494,12 +518,15 @@
     "src": "mboximport"
   },
   "formatWarning": {
-    "message": "En l\\'exportació en format HTML o text pla, no es desen els fitxer adjunts.\\\nSi voleu desar els fitxer adjunts, useu el format EML.\\\nVoleu continuar?\\\n",
+    "message": "En l\\'exportació en format HTML o text pla, no es desen els fitxer adjunts.\nSi voleu desar els fitxer adjunts, useu el format EML.\nVoleu continuar?\n",
     "src": "mboximport"
   },
   "formatWarningImport": {
     "message": "If you use this format, it will not be possible to import the exported messages.\nDo you want to continue?\n",
     "src": "mboximport"
+  },
+  "HeaderDateFormat.label": {
+    "message": "Format de data de capçalera"
   },
   "importDone": {
     "message": "Importació feta",
@@ -578,6 +605,9 @@
   },
   "key": {
     "message": "Índex"
+  },
+  "Key.header": {
+    "message": "Clau"
   },
   "labelmenuMI": {
     "message": "Importació/exportació"
@@ -792,9 +822,18 @@
   "newFilesMode": {
     "message": "Només els fitxers modificats des de la darrera còpia de seguretat"
   },
+  "NoAuthor.msg": {
+    "message": "Sense autor"
+  },
+  "NoAuthorEmail.msg": {
+    "message": "Sense correu electrònic de l&#39;autor"
+  },
   "noBackup": {
     "message": "No s\\'ha pogut fer la còpia de seguretat: comproveu el camí i els permisos de la carpeta de destinació",
     "src": "autobackup"
+  },
+  "NoDecryption.msg": {
+    "message": "Sense desxifrat"
   },
   "noEML": {
     "message": "No s\\'ha trobat cap fitxer eml en aquest directori",
@@ -805,7 +844,7 @@
     "src": "mboximport"
   },
   "noFolderExport": {
-    "message": "No s\\'ha pogut exportar.\\\nLes carpetes seleccionades són de diferents tipus o una d\\'elles és una carpeta virtual.",
+    "message": "No s\\'ha pogut exportar.\nLes carpetes seleccionades són de diferents tipus o una d\\'elles és una carpeta virtual.",
     "src": "mboximport"
   },
   "noFolderSelected": {
@@ -843,9 +882,18 @@
     "message": "This folder doesn't contain a valid profile",
     "src": "profilewizard"
   },
+  "NoRecipient.msg": {
+    "message": "Cap destinatari"
+  },
+  "NoRecipientEmail.msg": {
+    "message": "Sense correu electrònic del destinatari"
+  },
   "noRemoteExport": {
     "message": "No s\\'ha pogut exportar aquesta carpeta remota, perquè no es troba en línia.",
     "src": "mboximport"
+  },
+  "NoSubject.msg": {
+    "message": "Sense assumpte"
   },
   "nosubjectmsg": {
     "message": "sense_assumpte",
@@ -857,6 +905,9 @@
   "notificationsForExpSelMsgs.label": {
     "message": "Utilitza notificacions en lloc de la finestra d&#39;estat per a l&#39;exportació de missatges seleccionats"
   },
+  "notNumber.error": {
+    "message": "El valor no és un número"
+  },
   "noWarning": {
     "message": "No mostris més aquest avís",
     "src": "mboximport"
@@ -865,6 +916,9 @@
     "message": "No s\\'ha pogut exportar: no teniu permisos d\\'escriptura al directori",
     "src": "mboximport"
   },
+  "number.type": {
+    "message": "número"
+  },
   "numEML": {
     "message": "Nbre. de fitxers eml importats:",
     "src": "mboximport"
@@ -872,8 +926,11 @@
   "numRetainBackups.msg": {
     "message": "Nombre de còpies de seguretat a conservar:"
   },
+  "object.type": {
+    "message": "objecte"
+  },
   "offlineWarning": {
-    "message": "Aquesta carpeta es troba fora de línia.\\\nNomés s\\'exportaran els missatges desats al vostre equip. Voleu continuar?",
+    "message": "Aquesta carpeta es troba fora de línia.\nNomés s\\'exportaran els missatges desats al vostre equip. Voleu continuar?",
     "src": "mboximport"
   },
   "OK.button": {
@@ -931,11 +988,17 @@
   "save": {
     "message": "Desa"
   },
+  "Save.tooltip": {
+    "message": "Desa"
+  },
   "saveAttsInMsgDir.label": {
     "message": "Desa els fitxers adjunts al mateix directori amb els missatges"
   },
   "savedirs": {
     "message": "Directoris d\\'exportació"
+  },
+  "SaveFailed.error": {
+    "message": "No s&#39;ha pogut desar: "
   },
   "sdAll": {
     "message": "Tot"
@@ -1016,6 +1079,9 @@
   "start": {
     "message": "Start import"
   },
+  "string.type": {
+    "message": "corda"
+  },
   "strip_eml_CR.label": {
     "message": "Elimina CR dels finals de línia per a les exportacions de missatges eml"
   },
@@ -1044,6 +1110,12 @@
   "title": {
     "message": "ImportExportTools NG - Profile import"
   },
+  "Toggle.tooltip": {
+    "message": "Activa/desactiva"
+  },
+  "ToggleFailed.error": {
+    "message": "Ha fallat l&#39;activació/desactivació: "
+  },
   "toolsCtxMenu_Backup_Id.title": {
     "message": "Còpia de seguretat"
   },
@@ -1068,6 +1140,9 @@
   "totalMessagesExported.label": {
     "message": "Total de missatges exportats"
   },
+  "Type.header": {
+    "message": "Tipus"
+  },
   "useExtFilenameFormat": {
     "message": "Utilitza un format estès"
   },
@@ -1076,6 +1151,9 @@
   },
   "utf16Filter": {
     "message": "Filtra caràcters UTF-16 (símbols i emojis)"
+  },
+  "Value.header": {
+    "message": "Valor"
   },
   "viewDbgConsole.msg": {
     "message": "  Errors. Veure la consola de depuració (Control-Maj-J)"

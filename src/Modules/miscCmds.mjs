@@ -15,8 +15,8 @@
 
 // miscCmds.js
 
-import * as prefs from "./prefCmds.mjs";
-
+import { prefCmds } from "./prefCmds.mjs";
+import * as webExtensionStorageEditor from './webExtensionStorageEditor.mjs'
 
 export async function getThunderbirdVersion() {
   let browserInfo = await messenger.runtime.getBrowserInfo();
@@ -33,7 +33,7 @@ var helpLocales = ['en-US', 'de', 'ca', 'cs', 'da', 'el', 'es-ES', 'fr', 'gl-ES'
 
 export async function openHelp(info) {
   if (!info.opentype) {
-    let openInWindow = await prefs.getPref("help.openInWindow");
+    let openInWindow = await prefCmds.getPref("help.openInWindow");
     info.opentype = openInWindow ? "window" : "tab";
   }
 
@@ -72,6 +72,32 @@ export async function openOptions(event, tab) {
   params.tabType = tab.type;
 
   let rv = await messenger.NotifyTools.notifyExperiment({ command: "WXMCMD_OpenOptions", params: params });
+}
+
+export async function openOptionsEditor(event, tab) {
+
+// Open a tab showing local storage, with an optional filter
+webExtensionStorageEditor.open({
+    storageArea: 'local',
+    baseFilter: 'userPrefs.',
+    type: 'tab',
+    localization: {
+      titleStr: browser.i18n.getMessage("ctxMenu_Options_Editor.title"),
+      keyHdrStr: browser.i18n.getMessage("Key.header"),
+      typeHdrStr: browser.i18n.getMessage("Type.header"),
+      valueHdrStr: browser.i18n.getMessage("Value.header"),
+      filterKeysPlaceholder: browser.i18n.getMessage("FilterKeys.placeholder"),
+      editInfo: browser.i18n.getMessage("editInfo"),
+      toggleTooltip: browser.i18n.getMessage("Toggle.tooltip"),
+      editTooltip: browser.i18n.getMessage("Edit.tooltip"),
+      saveTooltip: browser.i18n.getMessage("Save.tooltip"),
+      ToggleFailedErr: browser.i18n.getMessage("ToggleFailed.error"),
+      SaveFailedErr: browser.i18n.getMessage("SaveFailed.error"),
+      notNumberErr: browser.i18n.getMessage("notNumber.error"),
+    }
+});
+
+
 }
 
 // import eml/rfv822 msg attachment as new msg in current folder
